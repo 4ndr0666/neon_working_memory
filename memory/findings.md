@@ -1,0 +1,6 @@
+# Verified Engineering Findings
+
+1. **Tokio Worker Starvation Deadlock (Resolved `round-9`):** Calling blocking `wait_with_output()` inside an async Axum handler starved the Tokio runtime hosting `EgressBudgetProxy`, causing `CONNECT` timeouts. Fixed via `SandboxRun::run_command_async` (`tokio::task::spawn_blocking`) and `tokio::sync::Mutex` on `UiState.sessions` (verified `<2s` live end-to-end).
+2. **Debian `kill` Option Parsing (Resolved):** `/usr/bin/kill -9 -<pgid>` failed on Debian without `--`; fixed to `/usr/bin/kill -s KILL -- -<pgid>` (verified `0.00s` immediate process-group termination).
+3. **4ndr0neering Kit Key-File Pinning (Resolved):** `4ndr0_kit.py` `P1B`/`P1C` requires root-level `--key-file` (e.g., `Cargo.toml` or `memory/LATEST-ECHO.txt` without nested mismatch) to pass `18/18 GREEN`.
+4. **CSS Chamfer Rendering Defect (Resolved `round-17` / `v0.8.1`):** Applying `border` and `clip-path: polygon(...)` to the same element sliced off all four diagonal corners. Fixed with a two-layer `::before` / `::after` chamfer engine, inline SVG `<feTurbulence>` horizontal brushed-titanium substrate, and explicit Google Fonts `<link>` tags (`Cinzel Decorative`, `Orbitron`, `JetBrains Mono`).
