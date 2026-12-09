@@ -3,27 +3,27 @@
 - **Canonical Protocol Repo:** `https://github.com/4ndr0666/4NDR0MEDA` (`main` @ `b5bc6d6ce567db4106da319bb93bceac11bfe98a`, `A13` `PROTOCOL.md` v1.5)
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_c2c6d5d59b69f097`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
-- **Latest Certified `repoforge` Build:** `v0.9.0` (`round-26`, commit `7ea6a181e67ad66fe8bc8b6314bcde17b834d92e`, `26/26` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
+- **Latest Certified `repoforge` Build:** `v0.9.1` (`round-27`, commit `8a44d293575b619512d43f593a59f8807d6558be`, `28/28` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 
-## Verified Current State (`repoforge v0.9.0`)
+## Verified Current State (`repoforge v0.9.1`)
 - **Core & Proxy (`crates/core`):**
   - 13 July 10 dogfood manifests pinned to live upstream `commit_sha` values in `registry/manifests/*.toml` with `notes`, `repo_url`, and declared registry egress domains.
   - Real HTTP/HTTPS `CONNECT` forward proxy (`EgressBudgetProxy`) enforcing `declared_egress_domains` (`EGRESS_VIOLATION`), hard USD spend caps (`BUDGET_EXCEEDED`), and lock-free real-time `AtomicU64` `bytes_transferred` counting via `pump_counted`.
-  - Ed25519 detached signature verification (`ed25519-dalek`), deterministic 5-dimension scorecard rubric (Setup 25, OS 20, Egress 25, Cost 15, Teardown 15).
+  - Ed25519 detached signature verification (`ed25519-dalek`), deterministic 5-dimension scorecard rubric (Setup 25, OS 20, Egress 25, Cost 15, Teardown 15; fail-closed non-pass grading: `FAIL_PREFLIGHT` -> `F`, `UNSUPPORTED_OS` -> `N/A`, unexecuted dimensions zeroed).
   - Bounded `SandboxRun::run_command_async_timeout` (`60s` `RUN`, `180s` `INSTALL DEPS`) with process-group `SIGKILL`, `track_pid()` + `<sandbox_root>/terminal_pids.txt` reaping in `teardown_inner()` and `gc_orphans()`, and read-only permission relaxation before teardown.
 - **Adapters & Cross-OS Terminal (`crates/adapters`, `crates/cli`):**
   - Universal per-language toolchain isolation (`CARGO_HOME`, `CARGO_TARGET_DIR`, `UV_*` with `UV_PYTHON_DOWNLOADS=never`, `NPM_*`, `GO*`, `CLAUDE_CONFIG_DIR`) while reusing host read-only `RUSTUP_HOME` + `RUSTUP_TOOLCHAIN`.
-  - `check_deps_installed()` dependency guard (`node_modules/`, `venv/`, `target/`).
+  - `check_deps_installed()` dependency guard (`node_modules/`, `venv/`, `target/`) + cross-platform `ensure_uv_available()` auto-bootstrap guardrail (`<state_dir>/tools/uv-venv` via `python3 -m venv` + `pip install uv`, fallback Astral unmanaged installer with `UV_UNMANAGED_INSTALL` + `UV_NO_MODIFY_PATH=1`, auto-prepended to sandbox `PATH` and `isolated_shell_cmd`).
   - Cross-OS novice-friendly native terminal launcher (`REPOFORGE_TERMINAL` override, Linux emulators, macOS `open -a iTerm`/`Terminal`, Windows `wt.exe`/`cmd.exe`) with 3-step `HOW TO USE` banner, auto-execution of selected server command, and tracked PID reaping on `DESTROY SESSION`.
 - **Web UI (`crates/ui`, `tokens/3lg-tokens.json`):**
   - Full `3LG-UI-001` v1.0 (`3lectric 6lass`) plate, XSS-safe ANSI SGR color renderer (`renderAnsiHtml()`), live operation status bar with animated progress track + `0.1s` timer + `2s` lock-free telemetry polling (`NET: N conn · X.X MB`).
   - Clickable **`REPO ACTIONS`** bar (`#wb-actions-bar`), intuitive `FILE MANAGER` header (`INSTALL DEPS` / `✓ DEPS READY` -> `REPO ACTIONS` -> `DEBUG` -> `↑ UP` -> `↻`), Dependency Guard callout (`INSTALL DEPS NOW` / `INSTALL DEPS & RUN`), plain-English **`CLEANUP`** button (replacing `GC ORPHANS`), and one-click **`EXPORT SCORECARD (HTML)`** + **`COPY JSON`** buttons.
 - **Live Host Verification (`theworkpc`, 2026-12-07):**
   - `alibaba/page-agent`: Full end-to-end verified (`VERIFY Pass`, `START TRY SESSION`, `INSTALL DEPS` `npm ci` `exit 0` `0` violations, `npm run test` `exit 0` with ANSI rendering, `npm run lint` `exit 0`, `OPEN NATIVE TERMINAL` launching Kitty + Vite `localhost:5173`, and `DESTROY SESSION` cleanly killing Kitty + Vite with `TEARDOWN CLEAN: true` and `0` leftovers).
-- **Verification Gates (`v0.9.0`):**
-  - `node --check`: `0` errors · `cargo fmt --all -- --check`: OK · `cargo clippy --workspace --all-targets -- -D warnings`: OK · `cargo test --workspace`: `26/26` passing · `4ndr0_converge.py`: `CERTIFIED 8/8` · `4ndr0_kit.py`: `BATTERY: GREEN 18/18`.
+- **Verification Gates (`v0.9.1`):**
+  - `cargo fmt --check`: OK · `cargo clippy --workspace --all-targets -- -D warnings`: OK · `cargo test --workspace`: `28/28` passing · `4ndr0_converge.py`: `CERTIFIED 8/8` · `4ndr0_kit.py`: `BATTERY: GREEN 18/18`.
 
 ## Pending / Open Work
 1. Operator cross-adapter live PoC on `theworkpc`: Python (`StarTrail-org/PixelRAG`), Rust (`ogulcancelik/herdr`), and Container (`usestrix/strix`) in `repoforge v0.9.0`.
