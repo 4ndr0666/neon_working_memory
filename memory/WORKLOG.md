@@ -78,3 +78,11 @@
   3. Renamed `OPEN LIVE WORKBENCH →` to `OPEN LIVE SANDBOX →`.
   4. Replaced duplicate Step 1 header+footer banners with a floating 3LG toast (`#rf-toast`) framed in novice-empowering copy with an isolated dependency list (`UV / PIP / PYTHON`, `NODE.JS / NPM`, `CARGO / RUST`, etc.) and one-click `INSTALL DEPS` / `INSTALL DEPS & RUN`.
 - Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `34/34` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `update-repoforge-round-37.sh` `18/18 GREEN` (`PIN_KIT_SHA: 907d15ed4f87012ab071eada3fd0b36d4ea4f4c8627f1c30cea62e67e1d0d20f`).
+
+### 2026-12-10 — `repoforge` `v0.9.12` (`round-38`, `8afb61a`) + `neon_working_memory` `round-16` (C2 Lockstep — `// Title //`, Red Dependencies Alert, Cyan Dependencies, Luminous RepoForge Underline)
+- Shipped 4 targeted visual polish items in `crates/ui/src/lib.rs`:
+  1. Header repo banner displays software title only framed with cyan slashes (`// PixelRAG //` via `repoShortTitle`).
+  2. Section 02 scorecard table conditionally renders a crimson/red `Additional Software Required` line above the dependency row whenever `preflight_binaries` is non-empty.
+  3. Renamed `Preflight Bins` to `Dependencies` and rendered its value in luminous cyan (`.deps-val-cyan`).
+  4. Added tapered luminous cyan emitter underline beneath the `RepoForge` wordmark (`.brand-title::after`) matching the operator's reference screenshot.
+- Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `34/34` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `update-repoforge-round-38.sh` `18/18 GREEN` (`PIN_KIT_SHA: 66a531ec8e4e407fc54b904c6332aacb83f4b68bdb29be3cfdc903fd4f3e1ce2`).
