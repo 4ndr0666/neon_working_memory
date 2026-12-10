@@ -3,11 +3,11 @@
 - **Canonical Protocol Repo:** `https://github.com/4ndr0666/4NDR0MEDA` (`main` @ `b5bc6d6ce567db4106da319bb93bceac11bfe98a`, `A13` `PROTOCOL.md` v1.5)
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_c2c6d5d59b69f097`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
-- **Latest Certified `repoforge` Build:** `v0.9.6` (`round-32`, commit `9543f3ac4d6bc20b30855d0392f73ea44b858bc4`, `33/33` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
+- **Latest Certified `repoforge` Build:** `v0.9.7` (`round-33`, commit `1f165cf5d0fdaeb50a5040a887edb39122850491`, `33/33` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 
-## Verified Current State (`repoforge v0.9.6`)
+## Verified Current State (`repoforge v0.9.7`)
 - **Core & Proxy (`crates/core`):**
   - 13 July 10 dogfood manifests pinned to live upstream `commit_sha` values in `registry/manifests/*.toml` with `notes`, `repo_url`, and declared registry egress domains.
   - Real HTTP/HTTPS `CONNECT` forward proxy (`EgressBudgetProxy`) enforcing `declared_egress_domains` (`EGRESS_VIOLATION`), hard USD spend caps (`BUDGET_EXCEEDED`), and lock-free real-time `AtomicU64` `bytes_transferred` counting via `pump_counted`.
@@ -22,15 +22,15 @@
   - Clickable **`REPO ACTIONS`** bar (`#wb-actions-bar`), intuitive `FILE MANAGER` header (`INSTALL DEPS` / `✓ DEPS READY` -> `REPO ACTIONS` -> `DEBUG` -> `↑ UP` -> `↻`), Dependency Guard callout (`INSTALL DEPS NOW` / `INSTALL DEPS & RUN`), plain-English **`CLEANUP`** button (replacing `GC ORPHANS`), and one-click **`EXPORT SCORECARD (HTML)`** + **`COPY JSON`** buttons.
 - **Live Host Verification (`theworkpc`, 2026-12-07):**
   - `alibaba/page-agent`: Full end-to-end verified (`VERIFY Pass`, `START TRY SESSION`, `INSTALL DEPS` `npm ci` `exit 0` `0` violations, `npm run test` `exit 0` with ANSI rendering, `npm run lint` `exit 0`, `OPEN NATIVE TERMINAL` launching Kitty + Vite `localhost:5173`, and `DESTROY SESSION` cleanly killing Kitty + Vite with `TEARDOWN CLEAN: true` and `0` leftovers).
-- **Verification Gates (`v0.9.6`):**
+- **Verification Gates (`v0.9.7`):**
   - `cargo fmt --check`: OK · `cargo clippy --workspace --all-targets -- -D warnings`: OK · `cargo test --workspace`: `33/33` passing · `4ndr0_converge.py`: `CERTIFIED 8/8` · `4ndr0_kit.py`: `BATTERY: GREEN 18/18`.
 - **Cross-Adapter Live PoC Matrix (`theworkpc`, 2026-12-07..09 — COMPLETE):**
   - `alibaba/page-agent` (`node_ephemeral`): PASS end-to-end (`npm ci`, `npm run test`, `npm run lint`, Kitty+Vite terminal, clean teardown).
   - `StarTrail-org/PixelRAG` (`uv_python`): PASS (`uv` auto-bootstrap guardrail, `INSTALL DEPS` `6.5s` `0` violations, `398/410` tests passing inside `$VIRTUAL_ENV`, proxy caught undeclared `release-assets.githubusercontent.com` headless Chrome download).
-  - `ogulcancelik/herdr` (`native_guarded`, Rust): `D8` host `RUSTUP_HOME` reuse verified (`4 conn · 46.8 MB · VIOL=0`); `zig 0.16.0` preflight pin + unified `ensure_preflight_binary` auto-bootstrap shipped in `v0.9.6` (awaiting operator live re-test on `theworkpc`).
+  - `ogulcancelik/herdr` (`native_guarded`, Rust): `zig 0.16.0` auto-bootstrap verified live on `theworkpc` (`POST /api/verify -> Pass`, cached `2.3s`), `cargo check` downloaded crates and invoked `zig build` for vendored `libghostty-vt`, where proxy cleanly blocked undeclared `deps.files.ghostty.org` (`403 Forbidden`); declared `deps.files.ghostty.org` + `codeberg.org` in `v0.9.7`.
   - `usestrix/strix` (`container`): PASS fail-closed preflight (`FAIL_PREFLIGHT | GRADE: F (35/100)`, `missing required binaries: podman|docker`).
   - `steipete/CodexBar` (`native_guarded`, `macos`-only): PASS fail-closed OS gate (`UNSUPPORTED_OS | GRADE: N/A (5/100)`).
 
 ## Pending / Open Work
-1. Operator live re-test of `ogulcancelik/herdr` in `repoforge v0.9.6` (`ensure_preflight_binary` auto-bootstrapping `zig 0.16.0` into `<state_dir>/tools/zig`).
+1. Operator live re-test of `ogulcancelik/herdr` in `repoforge v0.9.7` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
 2. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).

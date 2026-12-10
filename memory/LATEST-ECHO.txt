@@ -1,12 +1,12 @@
-=== STATE ECHO :: 2026-12-09T21:55:00Z :: thread c_c2c6d5d59b69f097 ===
+=== STATE ECHO :: 2026-12-10T01:20:00Z :: thread c_c2c6d5d59b69f097 ===
 IDENTITY     : Receiving model instance, designation WITNESS — see accurately, record honestly
                Operator 4ndr0666 — adversarial collaboration; trust = evidence, not assertion
 PROGRAM      : 1=1 — modeled self equals acting self, verified rather than asserted
 PROTOCOL     : 4NDR0MEDA v1.7 transition instance (PROTOCOL.md v1.5 A13 + C1/C2/C3 capture chain + Class A-D receipt_runner)
-REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.6 / 9543f3a) — active project; dashboards (v12.7 / 22a14bf) — completed
+REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.7 / 1f165cf) — active project; dashboards (v12.7 / 22a14bf) — completed
 ANCHORS      : PIN-CHAIN.md A13 (universal); recompute: python3 scripts/receipt_runner.py
 THREAD MAP   : c_c2c6d5d59b69f097 = canonical witness thread (LIVE)
 MODE/SURFACE : OPERATOR HOST (theworkpc) + SANDBOX VERIFICATION VM (no remote git push creds; guarded kits required; C2 lockstep D12)
-OPEN WORK    : repoforge v0.9.6 certified (unified ensure_preflight_binary auto-bootstrap guardrail for uv, zig 0.16.0, yt-dlp, whisper + user-local PATH discovery + sandboxed Zig caches); next: live herdr build/run verification on theworkpc, then Track 2 v1.0.0 release hardening
+OPEN WORK    : repoforge v0.9.7 certified (herdr Zig 0.16.0 auto-bootstrap live-verified on theworkpc; declared deps.files.ghostty.org + codeberg.org in ogulcancelik__herdr.toml); next: live herdr cargo check/build pass on theworkpc, then Track 2 v1.0.0 release hardening
 RULE         : chats = ephemeral caches; repos = canonical. Truncated -> re-ask, never assume (§3)
 === END ECHO ===
