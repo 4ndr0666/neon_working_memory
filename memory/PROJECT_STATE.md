@@ -3,11 +3,11 @@
 - **Canonical Protocol Repo:** `https://github.com/4ndr0666/4NDR0MEDA` (`main` @ `b5bc6d6ce567db4106da319bb93bceac11bfe98a`, `A13` `PROTOCOL.md` v1.5)
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_c2c6d5d59b69f097`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
-- **Latest Certified `repoforge` Build:** `v0.9.16` (`round-42`, commit `7fc25015e13eae6315c575e1316eeb3813332205`, `42/42` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
+- **Latest Certified `repoforge` Build:** `v0.9.17` (`round-43`, commit `ccc0b31cd1faad052a62c22486bf3f704a25299d`, `42/42` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 
-## Verified Current State (`repoforge v0.9.16`)
+## Verified Current State (`repoforge v0.9.17`)
 - **Core & Proxy (`crates/core`):**
   - 13 July 10 dogfood manifests pinned to live upstream `commit_sha` values in `registry/manifests/*.toml` with `notes`, `repo_url`, and declared registry egress domains.
   - Real HTTP/HTTPS `CONNECT` forward proxy (`EgressBudgetProxy`) enforcing `declared_egress_domains` (`EGRESS_VIOLATION`), hard USD spend caps (`BUDGET_EXCEEDED`), and lock-free real-time `AtomicU64` `bytes_transferred` counting via `pump_counted`.
@@ -22,7 +22,7 @@
   - Clickable **`REPO ACTIONS`** bar (`#wb-actions-bar`), intuitive `FILE MANAGER` header (`INSTALL DEPS` / `✓ DEPS READY` -> `REPO ACTIONS` -> `DEBUG` -> `↑ UP` -> `↻`), Dependency Guard callout (`INSTALL DEPS NOW` / `INSTALL DEPS & RUN`), plain-English **`CLEANUP`** button (replacing `GC ORPHANS`), and one-click **`EXPORT SCORECARD (HTML)`** + **`COPY JSON`** buttons.
 - **Live Host Verification (`theworkpc`, 2026-12-07):**
   - `alibaba/page-agent`: Full end-to-end verified (`VERIFY Pass`, `START TRY SESSION`, `INSTALL DEPS` `npm ci` `exit 0` `0` violations, `npm run test` `exit 0` with ANSI rendering, `npm run lint` `exit 0`, `OPEN NATIVE TERMINAL` launching Kitty + Vite `localhost:5173`, and `DESTROY SESSION` cleanly killing Kitty + Vite with `TEARDOWN CLEAN: true` and `0` leftovers).
-- **Verification Gates (`v0.9.16`):**
+- **Verification Gates (`v0.9.17`):**
   - `cargo fmt --check`: OK · `cargo clippy --workspace --all-targets -- -D warnings`: OK · `cargo test --workspace`: `42/42` passing (including unified `RecipeKind` deps guard for container+Python repos, `PYTHONNOUSERSITE=1` + pre-venv `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`, PEP 735/Poetry tests, and JS/CSS/API gates) · `4ndr0_converge.py`: `CERTIFIED 8/8` · `4ndr0_kit.py`: `BATTERY: GREEN 18/18`.
 - **Cross-Adapter Live PoC Matrix (`theworkpc`, 2026-12-07..09 — COMPLETE):**
   - `alibaba/page-agent` (`node_ephemeral`): PASS end-to-end (`npm ci`, `npm run test`, `npm run lint`, Kitty+Vite terminal, clean teardown).
