@@ -112,3 +112,11 @@
   3. Extended `detect_python_recipe()` to detect PEP 735 `[dependency-groups]` (`--group dev`/`--group test`) and `pytest-asyncio` references, and extended `parse_pyproject_scripts()` in `crates/adapters/src/brief.rs` to parse `[tool.poetry.scripts]` alongside `[project.scripts]`.
   4. Added 4 unit tests covering `container+pyproject` deps guard, `container+Dockerfile`, `PYTHONNOUSERSITE=1`, and `[tool.poetry.scripts]`.
 - Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `42/42` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `4ndr0_validate.py` `CERTIFIED` (`0` defects), `update-repoforge-round-41.sh` `GREEN` (`PIN_KIT_SHA: b8acf574afca6465db2cd49588355974d3b4d188661de07fc596566d6d779fdc`).
+
+### 2026-12-10 — `repoforge` `v0.9.16` (`round-42`, `7fc2501`) + `neon_working_memory` `round-20` (C2 Lockstep — Workbench `RUN` Bar & `REPO ACTIONS` Layout Update + Pinned-Sandbox Self-Update Notice)
+- Confirmed `usestrix/strix` live success on `theworkpc` (`INSTALL DEPS` `exit 0` `16.1s`, `strix --help` `exit 0` `1.2s`, `0` violations) and implemented the operator's workbench layout + self-update notice:
+  1. Relocated `RUN` (`#wb-run-btn`) + command input (`#wb-input`) into a dedicated `.wb-runbar` directly beneath `#wb-terminal` and above `.fm-drawer`.
+  2. Removed `REPO ACTIONS` (`#fm-brief-btn`) from the File Manager header and placed it on the far left of the bottom `.wb-toolbar` (`[ REPO ACTIONS ] [ OPEN TERMINAL ] [ COPY SHELL CMD ] [ DESTROY SESSION ]`), with clickable command chips (`#wb-actions-bar`) docked cleanly beneath `.wb-toolbar`.
+  3. Added pinned-sandbox self-update refusal detection in `crates/ui/src/lib.rs` so commands like `strix --update` surface a clear amber `PINNED SANDBOX` status and callout explaining why self-updates are blocked for editable commit-pinned sandbox installs.
+  4. Added DOM layout ordering assertions in `ui_embedded_html_css_js_and_routes_are_valid`.
+- Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `42/42` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `4ndr0_validate.py` `CERTIFIED` (`0` defects), `update-repoforge-round-42.sh` `GREEN` (`PIN_KIT_SHA: 1ae5ae93fca622c7cc7dba94adbe9cfe256473728de511cfabf53027ed271b89`).
