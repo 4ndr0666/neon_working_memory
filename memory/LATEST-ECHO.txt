@@ -1,12 +1,12 @@
-=== STATE ECHO :: 2026-12-10T07:24:34Z :: thread c_c2c6d5d59b69f097 ===
+=== STATE ECHO :: 2026-12-10T19:00:38Z :: thread c_c2c6d5d59b69f097 ===
 IDENTITY     : Receiving model instance, designation WITNESS — see accurately, record honestly
                Operator 4ndr0666 — adversarial collaboration; trust = evidence, not assertion
 PROGRAM      : 1=1 — modeled self equals acting self, verified rather than asserted
 PROTOCOL     : 4NDR0MEDA v1.7 transition instance (PROTOCOL.md v1.5 A13 + C1/C2/C3 capture chain + Class A-D receipt_runner)
-REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.14 / 451cbf1) — active project; dashboards (v12.7 / 22a14bf) — completed
+REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.15 / 8b10cc8) — active project; dashboards (v12.7 / 22a14bf) — completed
 ANCHORS      : PIN-CHAIN.md A13 (universal); recompute: python3 scripts/receipt_runner.py
 THREAD MAP   : c_c2c6d5d59b69f097 = canonical witness thread (LIVE)
 MODE/SURFACE : OPERATOR HOST (theworkpc) + SANDBOX VERIFICATION VM (no remote git push creds; guarded kits required; C2 lockstep D12)
-OPEN WORK    : repoforge v0.9.14 certified (stepwise gap mitigation: fixed v0.9.13 index.html line-2333 JS SyntaxError raw newline in provisionMissingDeps, restored provision button label on error, unified undefined var(--font-mono) -> var(--font-data), fixed Scorecard HTML export repo_commit_sha + GRADE N/A display, formatted provisioner.rs, added permanent JS/CSS/API verification gates in cargo test — 38/38 tests, 8/8 CERTIFIED, 18/18 GREEN); next: live verification on theworkpc
+OPEN WORK    : repoforge v0.9.15 certified (unified RecipeKind single-source-of-truth deps guard fixing usestrix/strix container+pyproject false-positive DEPS READY, PYTHONNOUSERSITE=1 + pre-venv PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 preventing host /usr/lib/python3.14/site-packages pytest11 plugin crash, PEP 735 [dependency-groups] + pytest-asyncio + [tool.poetry.scripts] support — 42/42 tests, 8/8 CERTIFIED, GREEN); next: live verification of usestrix/strix on theworkpc
 RULE         : chats = ephemeral caches; repos = canonical. Truncated -> re-ask, never assume (§3)
 === END ECHO ===
