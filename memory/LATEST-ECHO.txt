@@ -1,12 +1,12 @@
-=== STATE ECHO :: 2026-12-10T22:10:03Z :: thread c_c2c6d5d59b69f097 ===
+=== STATE ECHO :: 2026-12-10T22:34:12Z :: thread c_c2c6d5d59b69f097 ===
 IDENTITY     : Receiving model instance, designation WITNESS — see accurately, record honestly
                Operator 4ndr0666 — adversarial collaboration; trust = evidence, not assertion
 PROGRAM      : 1=1 — modeled self equals acting self, verified rather than asserted
 PROTOCOL     : 4NDR0MEDA v1.7 transition instance (PROTOCOL.md v1.5 A13 + C1/C2/C3 capture chain + Class A-D receipt_runner)
-REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.18 / 3bb586a) — active project; dashboards (v12.7 / 22a14bf) — completed
+REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.19 / b60ff9f) — active project; dashboards (v12.7 / 22a14bf) — completed
 ANCHORS      : PIN-CHAIN.md A13 (universal); recompute: python3 scripts/receipt_runner.py
 THREAD MAP   : c_c2c6d5d59b69f097 = canonical witness thread (LIVE)
 MODE/SURFACE : OPERATOR HOST (theworkpc) + SANDBOX VERIFICATION VM (no remote git push creds; guarded kits required; C2 lockstep D12)
-OPEN WORK    : repoforge v0.9.18 certified (stepwise gap mitigation: added cross-OS npm system install plan in provisioner, replaced all 12 production Mutex::lock().expect() calls with poison-safe recovery in proxy+ui, added CLI `repoforge deps --manifest [--install]` for full CLI-to-UI parity, removed dead .insp-title CSS, added Enter-to-clone in Section 03 dock — 44/44 tests, 0 prod unwraps, 0 unused CSS, 8/8 CERTIFIED, 18/18 GREEN); next: live cross-language PoC tests on theworkpc (claude-video, herdr, CodexBar, system_prompts_leaks)
+OPEN WORK    : repoforge v0.9.19 certified (round-45, b60ff9f): P0 localhost CSRF/DNS-rebinding middleware + security headers, P0 graceful Ctrl-C/SIGTERM shutdown tearing down all active sessions/proxies/PIDs, P1 real-time NDJSON streaming command execution (/api/try/exec/stream), P1 shared bare Git object cache (<state_dir>/git-cache/<slug>.git) for offline repeat provisioning, P2 embedded UI split to crates/ui/src/web/index.html via include_str!, and P2 Ed25519 detached .toml.sig manifest registry verification (registry/signing-key.pub + 13 .toml.sig files, zero private key committed) — 48/48 tests, 0 prod unwraps, 8/8 CERTIFIED, 18/18 GREEN; next: apply round-45 kit on theworkpc and run live cross-language PoC verification
 RULE         : chats = ephemeral caches; repos = canonical. Truncated -> re-ask, never assume (§3)
 === END ECHO ===
