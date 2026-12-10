@@ -86,3 +86,11 @@
   3. Renamed `Preflight Bins` to `Dependencies` and rendered its value in luminous cyan (`.deps-val-cyan`).
   4. Added tapered luminous cyan emitter underline beneath the `RepoForge` wordmark (`.brand-title::after`) matching the operator's reference screenshot.
 - Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `34/34` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `update-repoforge-round-38.sh` `18/18 GREEN` (`PIN_KIT_SHA: 66a531ec8e4e407fc54b904c6332aacb83f4b68bdb29be3cfdc903fd4f3e1ce2`).
+
+### 2026-12-10 — `repoforge` `v0.9.13` (`round-39`, `670bf55`) + `neon_working_memory` `round-17` (C2 Lockstep — Host-Prereq `N/A` Grade, `linutil`-Modeled Cross-Platform Dependency Provisioner, Live Dep Pills, and `? RUBRIC` Tooltip)
+- Analyzed `christitustech/linutil` (`c20db8be2c1166c5fa4b602bd36017a2435adcbc`) (`common-script.sh`, `common-service-script.sh`, `podman-setup.sh`, `docker-setup.sh`, `core/src/inner.rs`) and shipped 4 operator-directed upgrades (deferring Ed25519 UI iconography until vanilla spec completion):
+  1. Decoupled host prerequisites from repo grades: `FAIL_PREFLIGHT` now scores `GRADE: N/A` (never `F`) with an amber `HOST PREREQ` status bar in Section 02.
+  2. Added `RepoManifest::effective_preflight_binaries()` so implicit adapter requirements (such as `podman|docker` for `container`) always surface in Section 02 disclosure alongside live host availability pills (`✓` installed, `⬇ AUTO` sandbox bootstrap, `⚙ INSTALL` host provisionable).
+  3. Added `crates/adapters/src/provisioner.rs` + `POST /api/deps/probe` + `POST /api/deps/provision` for authoritative cross-platform dependency provisioning (Linux `pacman`/`nala`/`apt-get`/`dnf`/`zypper`/`apk`/`xbps-install`/`eopkg` with `env`/`sudo -n`/`pkexec`/native-terminal fallback + `docker.io` unqualified registry setup; macOS `brew`; Windows `winget`/`choco`/`scoop`).
+  4. Added interactive `? RUBRIC` tooltip popover on the Section 02 scorecard bar explaining all 5 dimensions, auto-fail rules, and `N/A` host-prereq semantics.
+- Verified: `cargo test --workspace` `36/36` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `update-repoforge-round-39.sh` `18/18 GREEN` (`PIN_KIT_SHA: 4da29661e52e1ffde17ec46ca2fe99b30c8db544fdd7286549b2f3b747f393c6`).
