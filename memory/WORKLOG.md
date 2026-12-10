@@ -56,3 +56,10 @@
 - Added `"release-assets.githubusercontent.com"` and `"objects.githubusercontent.com"` to `declared_egress_domains` in `registry/manifests/startrail-org__pixelrag.toml`.
 - Addressed operator report on missing `REQ` output: unified telemetry bar label (`NET:` -> `REQ:`) and called `await refreshTelemetry()` prior to `setTerminalOutput(...)` in both `runWorkbenchCmd` and `runInstallDeps` (`crates/ui/src/lib.rs`) so `[RUN]` and `[INSTALL DEPS]` terminal headers now include `| req: N conn · X.X MB (M blk)` alongside `egress:` and `violations:`.
 - Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `33/33` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `update-repoforge-round-34.sh` `18/18 GREEN` (`PIN_KIT_SHA: 0c5e6e50f201b500f1467d529f1cc8d02304543daa9d875074eadc6c8b528a4d`).
+
+### 2026-12-09 — `repoforge` `v0.9.9` (`round-35`, `9259bcf`) + `neon_working_memory` `round-13` (C2 Lockstep — Verify Progress Bar, Copy Git Clone, Local `/api/clone`)
+- Shipped cumulative `v0.9.7 -> v0.9.9` kit (`update-repoforge-round-35.sh`, 2 commits) bundling `v0.9.8` (PixelRAG GitHub Releases CDN + unified `REQ` telemetry) and three operator-requested Section 02 UX upgrades in `crates/ui/src/lib.rs`:
+  1. Live `#pf-status-bar` animated progress bar + `0.1s` timer for `VERIFY (SCORECARD)`, `START TRY SESSION`, and `CLONE TO MACHINE`.
+  2. Clickable `#copy-clone-btn` in the `Repository` row copying `git clone <repo_url>.git` with `COPIED ✓` feedback alongside `OPEN ↗`.
+  3. Local checkout workflow (`POST /api/clone` + `#clone-bar` with editable destination defaulting to `~/repoforge-clones/<repo>` and optional `PIN SHA` toggle, failing closed with `409` on non-empty target directories).
+- Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `34/34` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `update-repoforge-round-35.sh` `18/18 GREEN` (`PIN_KIT_SHA: 7141f52115ddae6df28f05aad39e5aae1b480160da3826c7c234fbec5a9bf241`).
