@@ -42,13 +42,13 @@
 1. Operator live re-test of `ogulcancelik/herdr` in `repoforge v0.9.7` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
 2. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
 
-## 4ndr0tools Rust Suite — Phase 1 (`4ndr0service-rs v1.6.3` + `4ndr0libs-rs`)
-- **Repository:** `4ndr0666/scr` (`4ndr0tools/4ndr0libs/4ndr0libs-rs/` shared `ndr0libs v0.1.0` + `4ndr0tools/4ndr0service-rs/` `v1.6.3` + Bash `4ndr0tools/4ndr0service/plugins/scr_alias_gen.sh` parity fix)
-- **Commit (sandbox `scr`):** `8c9c0ad1c4ab827930176a5acd951577d24e003e` (built on `origin/main` `92d06ea`)
-- **Round 5 Systematic Mitigations:**
+## 4ndr0tools Rust Suite — Phase 1 (`4ndr0service-rs v1.6.4` + `4ndr0libs-rs`)
+- **Repository:** `4ndr0666/scr` (`4ndr0tools/4ndr0libs/4ndr0libs-rs/` shared `ndr0libs v0.1.0` + `4ndr0tools/4ndr0service-rs/` `v1.6.4` + Bash `4ndr0tools/4ndr0service/plugins/scr_alias_gen.sh` parity fix)
+- **Commit (sandbox `scr`):** `7eb8c561c4ab827930176a5acd951577d24e003e` (built on `origin/main` `92d06ea`)
+- **Round 6 Systematic Mitigations:**
   - Fixed SCR alias poisoning in both Rust (`plugin.rs`) and Bash (`plugins/scr_alias_gen.sh`): prunes `target/`, `node_modules/`, `dist/`, `build/`, `__pycache__/`, `venv/`, `.venv/`, `vendor/`, `pkg/`, `out/`, `coverage/`, compiled library/object extensions, and `build-script-*` prefixes.
   - Self-healing `tool_aliases.zsh`: parses prior manifest before atomic rewrite and emits `unalias <stale> 2>/dev/null || true` for evicted build-dir/shadowing aliases (e.g., `4ndr0service-rs`), plus auto-triggers regeneration when defects are detected.
   - Added `audit.rs` Check #8 (`scr_aliases`) detecting stale/build-dir/PATH-shadowing aliases and auto-remediating under `--fix`.
   - Hardened `systemd.rs` (`resolve_installed_binary`) to prefer `$CARGO_HOME/bin/4ndr0service-rs` / `$XDG_BIN_HOME/4ndr0service-rs` over volatile `target/` build paths in `ExecStart`.
 - **Verification:** T3 `CERTIFIED` (0 defects, 0 unverified), 37/37 tests (4 `ndr0libs` + 33 `ndr0service-core`), 0 production `unwrap()`/`expect()`/`panic!()`, 9/9 convergence gates `CERTIFIED`, 18/18 `4ndr0_kit.py` battery `GREEN` (`139 KiB`), mechanical HTML round record verified (`round-record-phase1-round-3.html`).
-- **Next:** Operator applies `update-4ndr0service-rs-phase1-round-3.sh` to `scr`, rebuilds/installs `v1.6.3`, runs `4ndr0service-rs plugin scr-aliases --force` (self-heals shell manifest), and applies `update-neon-working-memory-phase1-round-3.patch` to `neon_working_memory`.
+- **Next:** Operator applies `update-4ndr0service-rs-phase1-round-3.sh` to `scr`, rebuilds/installs `v1.6.4`, runs `4ndr0service-rs plugin scr-aliases --force` (self-heals shell manifest), and applies `update-neon-working-memory-phase1-round-3.patch` to `neon_working_memory`.
