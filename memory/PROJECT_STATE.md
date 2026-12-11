@@ -62,3 +62,8 @@
 - **Status:** T3 `CERTIFIED` (`13/13` convergence gates, `44/44` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
 - **Mitigations:** `hive.list` full app-name logging + `scan_hive_inventory` live Details panel; `linutil`-inspired 3-pane Ratatui TUI with wrapped-row `Scrollbar` log viewport, mouse wheel & keyboard scrolling, fullscreen output modal (`o`/`f`), multi-select batch execution (`Space`), and native in-TUI Interactive Config Editor (`c` / `config.edit`, atomic save + reload).
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-8.sh`, `round-record-phase1-round-8.html`, `update-neon-working-memory-phase1-round-8.patch`.
+
+### Active Milestone — Phase 1 Round 9 (`4ndr0service-rs v1.8.0`, `scr` `d872ab2`, `2026-12-11T10:49:26Z`)
+- **Status:** T3 `CERTIFIED` (`14/14` convergence gates, `48/48` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
+- **Mitigations:** `y` clipboard yank (`wl-copy`/`xclip`/`xsel`/OSC-52), `m` live mouse select/scroll toggle (`[MOUSE:SCROLL]` <-> `[MOUSE:SELECT]`), `H` Interactive Hive Manager (`hive::adopt_hive_tool`, `hive::prune_orphaned_hive_tool`), and modular `4ndr0pac` orchestration (`crates/core/src/pac.rs`, `TaskCategory::PacmanAur`, 11 `pac.*` tasks + CLI `pac` subcommand + `pac.ui` interactive handoff, 39 total canonical tasks).
+- **Deliverables:** `update-4ndr0service-rs-phase1-round-9.sh`, `round-record-phase1-round-9.html`, `update-neon-working-memory-phase1-round-9.patch`.

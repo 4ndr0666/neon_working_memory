@@ -8,3 +8,5 @@
 - **Phase 1 Round 7 (`4ndr0service-rs v1.6.5`, `scr` `6f71c6a`):** T3 `CERTIFIED` (`update-4ndr0service-rs-phase1-round-7.sh` + `update-neon-working-memory-phase1-round-7.patch`). Pending operator apply on `theworkpc` (Zsh) + `make install` + `git push origin main`.
 
 - **Phase 1 Round 8 (`4ndr0service-rs v1.7.0`, `scr` `35fc733`):** T3 `CERTIFIED` (`update-4ndr0service-rs-phase1-round-8.sh` + `update-neon-working-memory-phase1-round-8.patch`). Pending operator apply on `theworkpc` (Zsh) + `make install` + `git push origin main`.
+
+- **Phase 1 Round 9 (`4ndr0service-rs v1.8.0`, `scr` `d872ab2`):** T3 `CERTIFIED` (`update-4ndr0service-rs-phase1-round-9.sh` + `update-neon-working-memory-phase1-round-9.patch`). Pending operator apply on `theworkpc` (Zsh) + `make install` + `git push origin main`.
