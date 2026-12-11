@@ -52,3 +52,8 @@
   - Hardened `systemd.rs` (`resolve_installed_binary`) to prefer `$CARGO_HOME/bin/4ndr0service-rs` / `$XDG_BIN_HOME/4ndr0service-rs` over volatile `target/` build paths in `ExecStart`.
 - **Verification:** T3 `CERTIFIED` (0 defects, 0 unverified), 37/37 tests (4 `ndr0libs` + 33 `ndr0service-core`), 0 production `unwrap()`/`expect()`/`panic!()`, 9/9 convergence gates `CERTIFIED`, 18/18 `4ndr0_kit.py` battery `GREEN` (`139 KiB`), mechanical HTML round record verified (`round-record-phase1-round-3.html`).
 - **Next:** Operator applies `update-4ndr0service-rs-phase1-round-3.sh` to `scr`, rebuilds/installs `v1.6.4`, runs `4ndr0service-rs plugin scr-aliases --force` (self-heals shell manifest), and applies `update-neon-working-memory-phase1-round-3.patch` to `neon_working_memory`.
+
+### Active Milestone — Phase 1 Round 7 (`4ndr0service-rs v1.6.5`, `scr` `6f71c6a`, `2026-12-11T09:49:06Z`)
+- **Status:** T3 `CERTIFIED` (`12/12` convergence gates, `40/40` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
+- **Architecture:** `4ndr0tools/4ndr0service-rs` is 100% self-contained (`4ndr0tools/4ndr0libs/4ndr0libs-rs` removed per operator directive).
+- **Deliverables:** `update-4ndr0service-rs-phase1-round-7.sh`, `round-record-phase1-round-7.html`, `update-neon-working-memory-phase1-round-7.patch`.
