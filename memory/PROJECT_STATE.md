@@ -41,3 +41,9 @@
 ## Pending / Open Work
 1. Operator live re-test of `ogulcancelik/herdr` in `repoforge v0.9.7` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
 2. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
+
+## 4ndr0tools Rust Suite — Phase 1 (`4ndr0service-rs`)
+- **Repository:** `4ndr0666/scr` (`4ndr0tools/4ndr0service-rs/`, leaving Bash `4ndr0tools/4ndr0service/` untouched as reference baseline)
+- **Commit (sandbox `scr`):** `c65dde9` (content-pinned kit commit `9ab6637f654a8b6bc03b902a254f6a6394440497`)
+- **Verification:** T3 `CERTIFIED` (0 defects, 0 unverified), 33/33 workspace tests, 0 production `unwrap()`/`expect()`/`panic!()`, 6/6 convergence gates `CERTIFIED`, 18/18 `4ndr0_kit.py` battery `GREEN`, mechanical HTML round record verified (`pin_parity_verified: true`, `self_contained: true`).
+- **Next:** Operator applies `update-4ndr0service-rs-phase1-round-1.sh` to `scr` and `update-neon-working-memory-phase1-round-1.sh` to `neon_working_memory` on `theworkpc`.

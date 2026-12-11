@@ -14,3 +14,5 @@
 | 2026-12-07 | D10 | Confirmed sandbox VM lacks Git push credentials (`git push --dry-run` failed; no SSH/`gh`/token); guarded `4ndr0_kit.py` update kits remain the canonical delivery channel to `theworkpc` and GitHub. | LOCKED | Verified via `@engineering-operations` §2 check |
 | 2026-12-07 | D11 | Curated weekly episode manifest drops ONLY (no arbitrary `+ ADD REPO` daily-driver unlock) — scarcity/curation of *The Next New Thing* weekly releases is the core pitch and value proposition. | LOCKED | Operator confirmed |
 | 2026-12-07 | D12 | Mandatory `@4ndr0meda-bootstrap` lockstep rule: every certified `repoforge` round ships with a matching `neon_working_memory` sync kit in the same turn so working memory never lags behind. | LOCKED | Operator mandated |
+
+- **D13 (2026-12-10):** `neon_working_memory` is solely the Witness substrate of record; active thread `c_994a0c030e7db975` promoted as canonical witness thread. Phase 1 of the `4ndr0tools` Rust suite (`4ndr0service-rs`) resides in sibling directory `4ndr0tools/4ndr0service-rs/` inside `4ndr0666/scr`, preserving `4ndr0tools/4ndr0service/` as untouched Bash baseline.
