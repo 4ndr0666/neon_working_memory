@@ -67,3 +67,15 @@
 - **Status:** T3 `CERTIFIED` (`14/14` convergence gates, `48/48` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
 - **Mitigations:** `y` clipboard yank (`wl-copy`/`xclip`/`xsel`/OSC-52), `m` live mouse select/scroll toggle (`[MOUSE:SCROLL]` <-> `[MOUSE:SELECT]`), `H` Interactive Hive Manager (`hive::adopt_hive_tool`, `hive::prune_orphaned_hive_tool`), and modular `4ndr0pac` orchestration (`crates/core/src/pac.rs`, `TaskCategory::PacmanAur`, 11 `pac.*` tasks + CLI `pac` subcommand + `pac.ui` interactive handoff, 39 total canonical tasks).
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-9.sh`, `round-record-phase1-round-9.html`, `update-neon-working-memory-phase1-round-9.patch`.
+
+## Active Project — Hyprland Desktop Audit (`4ndr0666_hyprland`)
+- **Repository:** `https://github.com/4ndr0666/4ndr0666_hyprland` (`origin/main` @ `6bcd921c8129d9364ff4235fe302f2ddf16099a8`)
+- **Target Host:** `theworkpc` (Arch Linux, user `andro`, XDG `~/.config/hypr`)
+- **Witness Thread:** `c_38819d7076b083a1` (C1 opened 2026-12-11T20:44:47Z, superseding unclosed `c_994a0c030e7db975` C2)
+- **Post-Checkpoint Reconciliation (`b75e64a8..6bcd921`, 20 commits):**
+  - Hosted Golden CI fixes (`092afbf`, `82aea6e`, `9720ab6`, `99ad54e`, `dd2f130`: `fetch-depth: 0`, `lua5.4`/`ripgrep`/`zsh`, runner-independent receiver tests) already landed on `origin/main`.
+  - Wallust contrast & native renderer probes (`f7da34b`, `2dc6a7a`, `3b4cdbd`, `2158a8b`), Dropterminal preload (`b367bcb`, `8260165`, `e6082e8`), wallpaper owner (`7fbb77b`), MPV all-player IPC (`70749c2`), `KillActiveProcess.sh` (`f4948ed`), `ClipManager.sh` (`ffc6d42`), and `Hyprsunset.sh` 0.4.0 parser fix (`1a0c152`, `6bcd921`) landed on `origin/main`.
+  - None of the 20 commits modified `Keybinds.lua`, `UserKeybinds.lua`, `KeyHints.sh`, or `docs/DESKTOP-MIGRATION-STATUS.md`.
+- **Open Desktop Audit Items:**
+  1. **Alt+Tab defect (awaiting Tier-2-plus native capture on `theworkpc`):** Canonical `configs/Keybinds.lua` binds `SUPER + Tab` (`workspace m+1`) and `SUPER + SHIFT + Tab` (`workspace m-1`); canonical `UserConfigs/UserKeybinds.lua` binds `ALT + Tab` to `cycle_window("next")` (without prior `hl.unbind("ALT + Tab")`); `scripts/KeyHints.sh` lines 81–82 still carry duplicate `ALT TAB` rows. Waiting on live `hyprctl configerrors`, `hyprctl -j binds` (Tab rows), and active Lua grep from `theworkpc`.
+  2. **Wider 398-file desktop reconciliation:** 33/398 files have later receipt/runtime overlays; 365 retain original audit classifications.
