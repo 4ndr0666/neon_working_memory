@@ -57,3 +57,8 @@
 - **Status:** T3 `CERTIFIED` (`12/12` convergence gates, `40/40` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
 - **Architecture:** `4ndr0tools/4ndr0service-rs` is 100% self-contained (`4ndr0tools/4ndr0libs/4ndr0libs-rs` removed per operator directive).
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-7.sh`, `round-record-phase1-round-7.html`, `update-neon-working-memory-phase1-round-7.patch`.
+
+### Active Milestone — Phase 1 Round 8 (`4ndr0service-rs v1.7.0`, `scr` `35fc733`, `2026-12-11T10:25:01Z`)
+- **Status:** T3 `CERTIFIED` (`13/13` convergence gates, `44/44` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
+- **Mitigations:** `hive.list` full app-name logging + `scan_hive_inventory` live Details panel; `linutil`-inspired 3-pane Ratatui TUI with wrapped-row `Scrollbar` log viewport, mouse wheel & keyboard scrolling, fullscreen output modal (`o`/`f`), multi-select batch execution (`Space`), and native in-TUI Interactive Config Editor (`c` / `config.edit`, atomic save + reload).
+- **Deliverables:** `update-4ndr0service-rs-phase1-round-8.sh`, `round-record-phase1-round-8.html`, `update-neon-working-memory-phase1-round-8.patch`.
