@@ -150,3 +150,9 @@
 - Promoted `c_994a0c030e7db975` as canonical witness thread per operator adjudication (superseding `c_c2c6d5d59b69f097`).
 - Read all 25 baseline Bash files in `4ndr0666/scr/4ndr0tools/4ndr0service` in full; implemented native Rust Phase 1 workspace in `4ndr0tools/4ndr0service-rs/` (`ndr0service-core` + `4ndr0service-rs` CLI & Ratatui TUI) with 100% v1.5.1 parity, SIGPIPE-safe logging, process-group timeout isolation, atomic config writes, and 20-task `linutil`-style registry.
 - Certified T3: 33/33 unit/integration tests, `cargo fmt --check`, `cargo clippy -- -D warnings`, 0 prod panics, 6/6 convergence `CERTIFIED`, 18/18 `4ndr0_kit.py` battery `GREEN`, self-contained HTML round record verified.
+
+## 2026-12-11 — Phase 1 Round 2: `4ndr0service-rs v1.6.0` + `4ndr0libs-rs` (`ndr0libs v0.1.0`) (`e4b3311`)
+- Synced `scr` to `origin/main` (`3e1660d`) and `neon_working_memory` to `origin/main` (`33489c9`).
+- Created shared Rust foundation crate `4ndr0tools/4ndr0libs/4ndr0libs-rs` (`ndr0libs v0.1.0`) alongside `4ndr0libs-bash` (UI/palette/banners/strip_ansi, XDG dirs, RAII `flock`, dual-sink `SuiteLogger`) and wired `ndr0service-core` + `ndr0service-cli` to it with zero duplication.
+- Mitigated live-validation gaps: non-blocking async Ratatui TUI worker, braille spinner + elapsed timer, live streaming stdout/stderr viewport with scrolling + color coding, `c`/`Esc` `SIGTERM -> SIGKILL` cancellation, `config.default.json`, `settings path|init|show|edit|set|reset` with SIGPIPE-safe clean JSON stdout, and 26-task canonical registry.
+- Anchored `4ndr0_kit.py` at root `README.md` (`KEY_DIR` = repo root) -> eliminated Round 1 `CONTENT_PINNED` path nesting; 18/18 `GREEN` (`139 KiB`), 8/8 convergence `CERTIFIED`, T3 `4ndr0_validate.py` `CERTIFIED` (0 defects / 0 unverified), mechanical `round-record-phase1-round-2.html`.
