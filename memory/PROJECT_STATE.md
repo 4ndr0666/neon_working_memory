@@ -3,11 +3,11 @@
 - **Canonical Protocol Repo:** `https://github.com/4ndr0666/4NDR0MEDA` (`main` @ `b5bc6d6ce567db4106da319bb93bceac11bfe98a`, `A13` `PROTOCOL.md` v1.5)
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_c2c6d5d59b69f097`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
-- **Latest Certified `repoforge` Build:** `v0.9.20` (`round-46`, commit `e082ed1bca9ef99cc0c70858922e310b8ad3d061`, `48/48` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
+- **Latest Certified `repoforge` Build:** `v0.9.21` (`round-47`, commit `77583148e11b732065e36001f315dcf4fc16b7d5`, `49/49` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 
-## Verified Current State (`repoforge v0.9.20`)
+## Verified Current State (`repoforge v0.9.21`)
 - **Core & Proxy (`crates/core`):**
   - 13 July 10 dogfood manifests pinned to live upstream `commit_sha` values in `registry/manifests/*.toml` with `notes`, `repo_url`, and declared registry egress domains.
   - Real HTTP/HTTPS `CONNECT` forward proxy (`EgressBudgetProxy`) enforcing `declared_egress_domains` (`EGRESS_VIOLATION`), hard USD spend caps (`BUDGET_EXCEEDED`), and lock-free real-time `AtomicU64` `bytes_transferred` counting via `pump_counted`.
