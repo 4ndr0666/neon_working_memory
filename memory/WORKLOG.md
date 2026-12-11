@@ -199,3 +199,8 @@
 - Operator confirmed all 3 C1 adjudication gates: rebuild `MANIFEST.sha256` for commit `9b5d045` (`.gitignore`), supersede unclosed thread `c_994a0c030e7db975` (`seq=29 C2`) with `c_38819d7076b083a1`, and register `4ndr0666_hyprland@6bcd921` in `neon_working_memory`.
 - Reconciled 20 commits on `4ndr0666_hyprland` `origin/main` since Nov 29 checkpoint (`b75e64a8..6bcd921`). Confirmed Golden CI portability fixes (`092afbf`–`dd2f130`) already landed; confirmed `Keybinds.lua`, `UserKeybinds.lua`, `KeyHints.sh`, and `docs/DESKTOP-MIGRATION-STATUS.md` untouched since `b75e64a8`.
 - Next: await Tier-2-plus live Tab capture from `theworkpc` and progress offline audit clusters.
+
+## 2026-12-11T20:53:55Z — C2 Lockstep: `theworkpc` Alt+Tab CLOSED + Offline Cluster 1 Audited
+- Operator supplied Tier-2-plus live `theworkpc` capture (`hyprctl configerrors` empty; `hyprctl -j binds` confirmed single `modmask: 8` `ALT + Tab` -> `cycle next window` from `UserConfigs/UserKeybinds.lua:99` and `modmask: 64/65` `SUPER (+SHIFT) + Tab` -> workspace from `configs/Keybinds.lua:192-193`) and confirmed `ALT + Tab` switches windows, not workspaces. Marked **CLOSED**.
+- Audited Offline Cluster 1 (`4ndr0666_Quick_Settings.sh`, `Refresh.sh`, `RefreshNoWaybar.sh`, `WaybarLayout.sh`, `WaybarScripts.sh`) on `6bcd921`: all 5 pass `bash -n`, zero retired-route regressions; noted unscoped `pkill rofi` in `WaybarLayout.sh` / `4ndr0666_Quick_Settings.sh`.
+- Evaluated uploaded Claude Code plugins (`commit-commands-1.0.1-v2.zip`, `pr-review-toolkit-1.0.1-v3.zip`); awaiting operator decision on placing safe `[gone]`+worktree cleanup in `engineering-operations` and/or 3 review rubrics in a standalone skill so `4ndr0neering-suckless` stays lean.
