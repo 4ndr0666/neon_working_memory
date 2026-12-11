@@ -42,13 +42,13 @@
 1. Operator live re-test of `ogulcancelik/herdr` in `repoforge v0.9.7` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
 2. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
 
-## 4ndr0tools Rust Suite — Phase 1 (`4ndr0service-rs v1.6.0` + `4ndr0libs-rs`)
-- **Repository:** `4ndr0666/scr` (`4ndr0tools/4ndr0libs/4ndr0libs-rs/` shared `ndr0libs v0.1.0` + `4ndr0tools/4ndr0service-rs/` `v1.6.0`, leaving Bash `4ndr0tools/4ndr0service/` and `4ndr0tools/4ndr0libs/4ndr0libs-bash` untouched as reference baselines)
-- **Commit (sandbox `scr`):** `e4b331148d7ccb32a84cee59362c56aea22fa361` (built on `origin/main` `3e1660d`)
-- **Round 2 Gap Mitigations:**
-  - Extracted shared Rust foundation crate `4ndr0tools/4ndr0libs/4ndr0libs-rs` (`ndr0libs v0.1.0`: verbatim `4ndr0libs-bash` 256-color palette/banners/formatters/ANSI-stripping, XDG base dirs, RAII `flock(2)` mutex, 4,000-line dual-sink `SuiteLogger`).
-  - Eliminated TUI freeze: non-blocking background worker thread (`mpsc::channel`), animated braille spinner + live elapsed timer, dual concurrent stdout/stderr reader threads streaming live into color-coded scrollable Live Log Viewport (`PgUp`/`PgDn`/`[`/`]`/`End`), and live `c`/`Esc` cancellation (`SIGTERM` -> 3s grace -> `SIGKILL`).
-  - Closed `.config` lifecycle gaps: `config.default.json`, visible `Config: <path> (present|missing)` in TUI/CLI, `settings path|init|show|edit|set|reset` (SIGPIPE-safe clean JSON stdout), `config.edit` TUI suspend/resume, and 26-task canonical registry.
-  - Fixed Round 1 kit path-nesting root cause by anchoring `PIN_KEY_FILE=README.md` at `scr` root (`KEY_DIR` = repo root).
-- **Verification:** T3 `CERTIFIED` (0 defects, 0 unverified), 36/36 tests (4 `ndr0libs` + 32 `ndr0service-core`), 0 production `unwrap()`/`expect()`/`panic!()`, 8/8 convergence gates `CERTIFIED`, 18/18 `4ndr0_kit.py` battery `GREEN` (`139 KiB`), mechanical HTML round record verified (`round-record-phase1-round-2.html`).
-- **Next:** Operator applies `update-4ndr0service-rs-phase1-round-2.sh` to `scr` and `update-neon-working-memory-phase1-round-2.patch` to `neon_working_memory` on `theworkpc`.
+## 4ndr0tools Rust Suite — Phase 1 (`4ndr0service-rs v1.6.1` + `4ndr0libs-rs`)
+- **Repository:** `4ndr0666/scr` (`4ndr0tools/4ndr0libs/4ndr0libs-rs/` shared `ndr0libs v0.1.0` + `4ndr0tools/4ndr0service-rs/` `v1.6.1` + Bash `4ndr0tools/4ndr0service/plugins/scr_alias_gen.sh` parity fix)
+- **Commit (sandbox `scr`):** `34c46b11c4ab827930176a5acd951577d24e003e` (built on `origin/main` `92d06ea`)
+- **Round 3 Systematic Mitigations:**
+  - Fixed SCR alias poisoning in both Rust (`plugin.rs`) and Bash (`plugins/scr_alias_gen.sh`): prunes `target/`, `node_modules/`, `dist/`, `build/`, `__pycache__/`, `venv/`, `.venv/`, `vendor/`, `pkg/`, `out/`, `coverage/`, compiled library/object extensions, and `build-script-*` prefixes.
+  - Self-healing `tool_aliases.zsh`: parses prior manifest before atomic rewrite and emits `unalias <stale> 2>/dev/null || true` for evicted build-dir/shadowing aliases (e.g., `4ndr0service-rs`), plus auto-triggers regeneration when defects are detected.
+  - Added `audit.rs` Check #8 (`scr_aliases`) detecting stale/build-dir/PATH-shadowing aliases and auto-remediating under `--fix`.
+  - Hardened `systemd.rs` (`resolve_installed_binary`) to prefer `$CARGO_HOME/bin/4ndr0service-rs` / `$XDG_BIN_HOME/4ndr0service-rs` over volatile `target/` build paths in `ExecStart`.
+- **Verification:** T3 `CERTIFIED` (0 defects, 0 unverified), 37/37 tests (4 `ndr0libs` + 33 `ndr0service-core`), 0 production `unwrap()`/`expect()`/`panic!()`, 9/9 convergence gates `CERTIFIED`, 18/18 `4ndr0_kit.py` battery `GREEN` (`139 KiB`), mechanical HTML round record verified (`round-record-phase1-round-3.html`).
+- **Next:** Operator applies `update-4ndr0service-rs-phase1-round-3.sh` to `scr`, rebuilds/installs `v1.6.1`, runs `4ndr0service-rs plugin scr-aliases --force` (self-heals shell manifest), and applies `update-neon-working-memory-phase1-round-3.patch` to `neon_working_memory`.

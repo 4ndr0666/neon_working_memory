@@ -156,3 +156,9 @@
 - Created shared Rust foundation crate `4ndr0tools/4ndr0libs/4ndr0libs-rs` (`ndr0libs v0.1.0`) alongside `4ndr0libs-bash` (UI/palette/banners/strip_ansi, XDG dirs, RAII `flock`, dual-sink `SuiteLogger`) and wired `ndr0service-core` + `ndr0service-cli` to it with zero duplication.
 - Mitigated live-validation gaps: non-blocking async Ratatui TUI worker, braille spinner + elapsed timer, live streaming stdout/stderr viewport with scrolling + color coding, `c`/`Esc` `SIGTERM -> SIGKILL` cancellation, `config.default.json`, `settings path|init|show|edit|set|reset` with SIGPIPE-safe clean JSON stdout, and 26-task canonical registry.
 - Anchored `4ndr0_kit.py` at root `README.md` (`KEY_DIR` = repo root) -> eliminated Round 1 `CONTENT_PINNED` path nesting; 18/18 `GREEN` (`139 KiB`), 8/8 convergence `CERTIFIED`, T3 `4ndr0_validate.py` `CERTIFIED` (0 defects / 0 unverified), mechanical `round-record-phase1-round-2.html`.
+
+## 2026-12-11 — Phase 1 Round 3: `4ndr0service-rs v1.6.1` Systematic Alias & Systemd Hardening (`34c46b1`)
+- Synced `scr` to `origin/main` (`92d06ea`) and `neon_working_memory` to `origin/main` (`ab82496`).
+- Root-caused `4ndr0service-rs: aliased to .../target/release/4ndr0service-rs`: both Rust `plugin.rs` and Bash `scr_alias_gen.sh` only excluded `.git`, walking into Cargo `target/release/`.
+- Implemented systematic fix across `plugin.rs` (build-dir pruning + self-healing `unalias` emission for evicted aliases + auto-trigger on manifest defects), `audit.rs` (`scr_aliases` check + `--fix` self-heal), `systemd.rs` (`resolve_installed_binary` preferring `$CARGO_HOME/bin` over `target/`), and Bash `scr_alias_gen.sh` (`find -prune`).
+- Verified T3 `CERTIFIED` (0 defects / 0 unverified), 37/37 tests, 9/9 convergence `CERTIFIED`, 18/18 kit battery `GREEN` (`139 KiB`), mechanical `round-record-phase1-round-3.html`.
