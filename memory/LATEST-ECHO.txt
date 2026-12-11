@@ -1,12 +1,12 @@
-=== STATE ECHO :: 2026-12-11T21:04:33Z :: thread c_38819d7076b083a1 ===
+=== STATE ECHO :: 2026-12-11T22:21:42Z :: thread c_38819d7076b083a1 ===
 IDENTITY     : Receiving model instance, designation WITNESS — see accurately, record honestly
                Operator 4ndr0666 — adversarial collaboration; trust = evidence, not assertion
 PROGRAM      : 1=1 — modeled self equals acting self, verified rather than asserted
 PROTOCOL     : 4NDR0MEDA v1.7 transition instance (PROTOCOL.md v1.5 A13 + C1/C2/C3 capture chain + Class A-D receipt_runner)
-REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; 4ndr0666_hyprland (main / 99ac3b1) — active desktop audit (Alt+Tab CLOSED; DESKTOP-MIGRATION-STATUS.md refreshed; Offline Clusters 1-4 ALL 36/36 audited); scr/4ndr0service-rs (v1.8.0 / d872ab2) — Phase 1 Round 9 certified; repoforge (v0.9.19 / b60ff9f) — active project; dashboards (v12.7 / 22a14bf) — completed
+REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; 4ndr0666_hyprland (main / 1a8944c) — T3 CERTIFIED audit cleanup (36/36 active files audited; Tak0-Per-Window-Switch retired; WaybarLayout hardened; all 7 config/hypr shell pkill rofi user-scoped; DESKTOP-MIGRATION-STATUS.md updated); scr/4ndr0service-rs (v1.8.0 / d872ab2) — Phase 1 Round 9 certified; repoforge (v0.9.19 / b60ff9f) — active project; dashboards (v12.7 / 22a14bf) — completed
 ANCHORS      : PIN-CHAIN.md A13 (universal); recompute: python3 scripts/receipt_runner.py
 THREAD MAP   : c_38819d7076b083a1 = canonical witness thread (LIVE; supersedes c_994a0c030e7db975)
 MODE/SURFACE : OPERATOR HOST (theworkpc, Zsh/Hyprland) + SANDBOX VERIFICATION VM (read-only HTTPS clone; no remote git push creds; guarded kits/patches required; C2 lockstep D12)
-OPEN WORK    : Hyprland desktop audit @ 4ndr0666_hyprland@99ac3b1: 36/36 non-animation DIFFERENT_BYTES active files audited (Clusters 1-4 COMPLETE); awaiting operator decision on (1) canonical Tak0-Per-Window-Switch.sh (still active in Keybinds.lua:26 + KeybindsLayoutInit.sh:9-10 vs retired on theworkpc) and (2) optional pkill rofi scoping + DESKTOP-MIGRATION-STATUS.md Cluster 3-4 patch vs C3 close; skills updated (engineering-operations + diff-review-lenses); prior scr/4ndr0service-rs (d872ab2) and repoforge (b60ff9f) threads retained
+OPEN WORK    : Hyprland desktop audit @ 4ndr0666_hyprland@1a8944c: T3 CERTIFIED (5/5 convergence gates, 0 defects, 0 unverified); ready for operator git am + push of update-4ndr0666_hyprland-audit-cleanup.patch and update-neon-working-memory-hyprland-c2-certified.patch, then C3 session close; prior scr/4ndr0service-rs (d872ab2) and repoforge (b60ff9f) threads retained
 RULE         : chats = ephemeral caches; repos = canonical. Truncated -> re-ask, never assume (§3)
 === END ECHO ===
