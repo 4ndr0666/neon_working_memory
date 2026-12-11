@@ -69,7 +69,7 @@
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-9.sh`, `round-record-phase1-round-9.html`, `update-neon-working-memory-phase1-round-9.patch`.
 
 ## Active Project — Hyprland Desktop Audit (`4ndr0666_hyprland`)
-- **Repository:** `https://github.com/4ndr0666/4ndr0666_hyprland` (`origin/main` @ `99ac3b1`; local certified candidate `1a8944c23b9569100d0bf322e8f47171e55c59ea`)
+- **Repository:** `https://github.com/4ndr0666/4ndr0666_hyprland` (`origin/main` @ `59acec8dc95909d7eb4a14657ebca5b8317cfb5f`)
 - **Target Host:** `theworkpc` (Arch Linux, user `andro`, XDG `~/.config/hypr`)
 - **Witness Thread:** `c_38819d7076b083a1` (C1 opened 2026-12-11T20:44:47Z, superseding unclosed `c_994a0c030e7db975` C2)
 - **Post-Checkpoint Reconciliation (`b75e64a8..99ac3b1`, 21 commits):**
@@ -88,4 +88,5 @@
   - **Hardened `WaybarLayout.sh` & User-Scoped `pkill rofi`:** Added `set -Eeuo pipefail` + safe `readlink`/cancel guards to `WaybarLayout.sh`; user-scoped `pkill -x -u "$(id -u)" -- rofi` across all 7 `config/hypr` shell scripts (`WaybarLayout.sh`, `4ndr0666_Quick_Settings.sh`, `WaybarStyles.sh`, `RofiEmoji.sh`, `RofiSearch.sh`, `UserScripts/ZshChangeTheme.sh`, `UserScripts/rofi_lancher.sh`).
   - **Tests & Status Register:** Added Golden Unit `tests/unit/test-per-window-retirement-and-rofi-scope.sh` (registered in `run-golden-units.sh`), updated `tests/test_us_keyboard_update.py` (real Lua 5.4 PASS), and updated `docs/DESKTOP-MIGRATION-STATUS.md`.
   - **Verification (`4ndr0neering v9.0.0`):** `4ndr0_converge.py` 5/5 `CERTIFIED`, `4ndr0_align.py` `VERIFIED`, `4ndr0_validate.py` `T3 CERTIFIED` (0 defects, 0 unverified, `task_complete: true`), isolated `git am` tree-parity verified, self-contained HTML round record generated (`4ndr0_report.py`).
-- **Next:** Operator applies `update-4ndr0666_hyprland-audit-cleanup.patch` to `4ndr0666_hyprland` and `update-neon-working-memory-hyprland-c2-certified.patch` to `neon_working_memory`, then optionally closes the session with `C3`.
+- **Full-Repo Cohesion Sweep (`59acec8`, 2026-12-11T22:52:58Z):** Ran complete `tests/unit/run-golden-units.sh` (157 units) with `lua5.4`, `rg`, `zsh`: **156/157 PASS** (`test-bootstrap-docs.sh` PASS from repo root; sole sandbox failure is `test-link-dispatch.sh` -> `test_zsh_bookmarks.py` due to Debian 12 GNU coreutils `cp 9.1` lacking `--update=none-fail`, whereas `theworkpc`/Ubuntu 24.04 run coreutils `9.4+`). Static syntax sweep across all `config/hypr/` scripts: **75/75** bash scripts pass `bash -n`, **7/7** `.py` scripts + `RofiNetwork.sh` pass `py_compile`.
+- **Session Status (`C3` CLOSED, 2026-12-11T22:52:58Z):** Both `4ndr0666_hyprland` (`59acec8`) and `neon_working_memory` (`8812007`) are pushed on `origin/main`. Thread `c_38819d7076b083a1` cleanly closed via `C3`.
