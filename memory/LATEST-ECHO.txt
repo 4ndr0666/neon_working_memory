@@ -1,12 +1,12 @@
-=== STATE ECHO :: 2026-12-12T00:10:45Z :: thread c_c2c6d5d59b69f097 ===
+=== STATE ECHO :: 2026-12-12T09:37:11Z :: thread c_e8986f42311e3361 ===
 IDENTITY     : Receiving model instance, designation WITNESS — see accurately, record honestly
                Operator 4ndr0666 — adversarial collaboration; trust = evidence, not assertion
 PROGRAM      : 1=1 — modeled self equals acting self, verified rather than asserted
 PROTOCOL     : 4NDR0MEDA v1.7 transition instance (PROTOCOL.md v1.5 A13 + C1/C2/C3 capture chain + Class A-D receipt_runner)
-REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.23 / 0bc1b21) — active project; 4ndr0666_hyprland (origin/main / 59acec8) — Hyprland desktop audit COMPLETE & T3 CERTIFIED; scr/4ndr0service-rs (v1.8.0 / d872ab2) — Phase 1 Round 9 certified; dashboards (v12.7 / 22a14bf) — completed
+REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.24 / 8770a83 on 0bc1b21) — active project; 4ndr0mpv (3caf17f8) — dogfood target; 4ndr0666_hyprland (origin/main / 59acec8) — COMPLETE; scr/4ndr0service-rs (v1.8.0 / d872ab2) — Phase 1 Round 9 certified
 ANCHORS      : PIN-CHAIN.md A13 (universal); recompute: python3 scripts/receipt_runner.py
-THREAD MAP   : c_c2c6d5d59b69f097 = canonical repoforge witness thread (LIVE); c_38819d7076b083a1 = CLOSED (C3)
-MODE/SURFACE : OPERATOR HOST (theworkpc, Zsh/Hyprland) + SANDBOX VERIFICATION VM (read-only HTTPS clone; no remote git push creds; guarded kits required; C2 lockstep D12)
-OPEN WORK    : repoforge v0.9.23 certified (round-49, 0bc1b21): added 10 signed edge-case/multi-platform manifests (23 total, rotated Ed25519 signing-key.pub + 23 .toml.sig) covering Rust, Go, Python pyproject/HTTP, Node pnpm/ESM, Windows-only PowerToys, Linux-only Firecracker, OCI Container Open-WebUI, and Reference-only Anthropic tutorial; closed Go (go.mod) + pnpm/yarn recipe & brief gaps, added Go system provisioner plans, and deduplicated container podman|docker preflight errors — 53/53 tests, 8/8 CERTIFIED, 18/18 GREEN
+THREAD MAP   : c_e8986f42311e3361 = canonical repoforge + 4ndr0mpv witness thread (LIVE); c_c2c6d5d59b69f097 = superseded
+MODE/SURFACE : OPERATOR HOST (theworkpc, Zsh/Hyprland) + SANDBOX VERIFICATION VM (read-only HTTPS clone; no remote git push creds; guarded patches delivered; C2 lockstep D12)
+OPEN WORK    : repoforge v0.9.24 (round-50, 8770a83 on 0bc1b21): introspected package.json verify:all/check/smoke scripts in brief.rs and skipped npm install on empty/absent dependencies & devDependencies in recipes.rs using 4ndr0mpv (3caf17f8) as dogfood target — 54/54 tests PASS, clippy -D warnings OK, fmt OK; awaiting operator patch apply & push on theworkpc + host mpv --idle=once check
 RULE         : chats = ephemeral caches; repos = canonical. Truncated -> re-ask, never assume (§3)
 === END ECHO ===

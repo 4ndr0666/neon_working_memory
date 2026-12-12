@@ -1,9 +1,10 @@
 # PROJECT_STATE — repoforge & Witness Working Memory
 
 - **Canonical Protocol Repo:** `https://github.com/4ndr0666/4NDR0MEDA` (`main` @ `b5bc6d6ce567db4106da319bb93bceac11bfe98a`, `A13` `PROTOCOL.md` v1.5)
-- **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_c2c6d5d59b69f097`)
+- **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_e8986f42311e3361`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
-- **Latest Certified `repoforge` Build:** `v0.9.23` (`round-49`, commit `0bc1b21825502858024472a572e985c5ef4b83fa`, `53/53` tests, `8/8 CERTIFIED`, `18/18 GREEN`)
+- **Latest Certified `repoforge` Build:** `v0.9.24` (`round-50`, sandbox commit `8770a832a1213f131bc68c502ec87b5143f9d540` on `0bc1b21`, `54/54` tests, `cargo fmt --check` OK, `cargo clippy -D warnings` OK)
+- **Dogfood Target (`4ndr0mpv`):** `https://github.com/4ndr0666/4ndr0mpv` (`main` @ `3caf17f8a093e8ae13ee9a2f12b89e8f94b70e2e`, `npm run verify:all` PASS: 38 payloads, 9/9 check gates, 3/3 VM smoke suites; host `mpv --idle=once` pending on `theworkpc`)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 

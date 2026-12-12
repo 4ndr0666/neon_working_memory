@@ -252,3 +252,12 @@
   4. **Cross-OS Go System Provisioner (`crates/adapters/src/provisioner.rs`):** Added Linux (`pacman`/`apt-get`/`dnf`/`zypper`/`apk`), macOS (`brew install go`), and Windows (`GoLang.Go`/`golang`/`go`) install plans for `go`.
 - Live 10-manifest CLI `verify` smoketest in VM: `7/10` `PASS` (`ripgrep`, `click`, `requests`, `zod`, `ky`, `firecracker`, `prompt-eng-interactive-tutorial`), `1/10` expected `UNSUPPORTED_OS` (`microsoft/PowerToys` on Linux), `2/10` expected `FAIL_PREFLIGHT` (`junegunn/fzf` missing `go`, `open-webui/open-webui` missing `podman|docker`), `RESIDUAL_RUNS=0`.
 - Verified: `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `53/53` PASS, `4ndr0_converge.py` `8/8 CERTIFIED`, `4ndr0_validate.py` `CERTIFIED` (0 defects), `update-repoforge-round-49.sh` `18/18 GREEN` (`PIN_KIT_SHA: 457ca0cf39413b5ba15d51113c64222a8b6269f4d472ff71d35379ab41a6a037`), `round-record-round-49.html` `pin_parity_verified: true`.
+
+### 2026-12-12 — `repoforge` `v0.9.24` (`round-50`, `8770a83`) + `4ndr0mpv` (`3caf17f8`) + `neon_working_memory` `round-28` (C2 Lockstep)
+- **Thread:** `c_e8986f42311e3361` (reconciled `repoforge` `0bc1b21` push + `4ndr0mpv` `3caf17f8` dogfood target).
+- **Dogfood Verification (`4ndr0mpv` @ `3caf17f8`):** `npm run verify:all` PASS in sandbox (`build`: 38 files; `check`: 9/9 gates; `smoke`: 3/3 VM suites PASS, `host-mpv-idle-boot` SKIPPED [host-only]; `inventory`: 38 payloads).
+- **Adapter Fixes (`repoforge` `v0.9.24`, `8770a83`):**
+  1. `crates/adapters/src/brief.rs`: Expanded `package.json` script introspection to include `"verify:all"`, `"check"`, and `"smoke"` alongside `["test", "build", "start", "dev", "lint"]` (`extract_local_brief_introspects_verification_scripts`).
+  2. `crates/adapters/src/recipes.rs`: Added `node_has_dependencies()` so `detect_node_recipe()` skips `npm install` (returns `None`) when `package.json` parses cleanly with empty or absent `dependencies`, `devDependencies`, `optionalDependencies`, and `peerDependencies` (allowing zero-dependency Node repos like `4ndr0mpv` to pass `check_deps_installed` without `node_modules/`).
+- **Verification:** `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `54/54` PASS (`33` adapters lib + `1` dogfood_corpus + `3` cli + `10` core + `7` ui).
+- **Deliverable Patch:** `repoforge-v0.9.24-round-50.patch` (`SHA-256: cd46a8efa62ae865c0fdf966220f27fa44dc61f581d1a20465bbb4df47b23e67`).
