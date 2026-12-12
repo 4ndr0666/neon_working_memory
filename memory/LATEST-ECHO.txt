@@ -1,12 +1,12 @@
-=== STATE ECHO :: 2026-12-12T09:37:11Z :: thread c_e8986f42311e3361 ===
+=== STATE ECHO :: 2026-12-12T23:20:01Z :: thread c_e8986f42311e3361 ===
 IDENTITY     : Receiving model instance, designation WITNESS — see accurately, record honestly
                Operator 4ndr0666 — adversarial collaboration; trust = evidence, not assertion
 PROGRAM      : 1=1 — modeled self equals acting self, verified rather than asserted
 PROTOCOL     : 4NDR0MEDA v1.7 transition instance (PROTOCOL.md v1.5 A13 + C1/C2/C3 capture chain + Class A-D receipt_runner)
-REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.24 / 8770a83 on 0bc1b21) — active project; 4ndr0mpv (3caf17f8) — dogfood target; 4ndr0666_hyprland (origin/main / 59acec8) — COMPLETE; scr/4ndr0service-rs (v1.8.0 / d872ab2) — Phase 1 Round 9 certified
+REPOS        : 4NDR0MEDA (b5bc6d6) — canonical protocol; neon_working_memory — witness working state; repoforge (v0.9.25 / 43b1902) — active project; 4ndr0mpv (v1.0.0 / 5d52a0c) — host-verified dogfood target; 4ndr0666_hyprland (origin/main / 59acec8) — COMPLETE; scr/4ndr0service-rs (v1.8.0 / d872ab2) — Phase 1 Round 9 certified
 ANCHORS      : PIN-CHAIN.md A13 (universal); recompute: python3 scripts/receipt_runner.py
 THREAD MAP   : c_e8986f42311e3361 = canonical repoforge + 4ndr0mpv witness thread (LIVE); c_c2c6d5d59b69f097 = superseded
 MODE/SURFACE : OPERATOR HOST (theworkpc, Zsh/Hyprland) + SANDBOX VERIFICATION VM (read-only HTTPS clone; no remote git push creds; guarded patches delivered; C2 lockstep D12)
-OPEN WORK    : repoforge v0.9.24 (round-50, 8770a83 on 0bc1b21): introspected package.json verify:all/check/smoke scripts in brief.rs and skipped npm install on empty/absent dependencies & devDependencies in recipes.rs using 4ndr0mpv (3caf17f8) as dogfood target — 54/54 tests PASS, clippy -D warnings OK, fmt OK; awaiting operator patch apply & push on theworkpc + host mpv --idle=once check
+OPEN WORK    : 4ndr0mpv (5d52a0c) host-verified on theworkpc (Tier-2-plus: 9/9 check under Arch Lua 5.5, 4/4 smoke incl. host-mpv-idle-boot 408ms); repoforge v0.9.25 (43b1902) pushed on origin/main (57/57 tests, brief.rs verify:all/check/smoke, recipes.rs empty-deps skip + monorepo workspaces + 256KiB cap + zero-dep install_deps no-op); zero open verification debt on 4ndr0mpv/repoforge v0.9.25
 RULE         : chats = ephemeral caches; repos = canonical. Truncated -> re-ask, never assume (§3)
 === END ECHO ===

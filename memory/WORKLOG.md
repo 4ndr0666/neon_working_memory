@@ -261,3 +261,10 @@
   2. `crates/adapters/src/recipes.rs`: Added `node_has_dependencies()` so `detect_node_recipe()` skips `npm install` (returns `None`) when `package.json` parses cleanly with empty or absent `dependencies`, `devDependencies`, `optionalDependencies`, and `peerDependencies` (allowing zero-dependency Node repos like `4ndr0mpv` to pass `check_deps_installed` without `node_modules/`).
 - **Verification:** `cargo fmt --check` OK, `cargo clippy --workspace --all-targets -- -D warnings` OK, `cargo test --workspace` `54/54` PASS (`33` adapters lib + `1` dogfood_corpus + `3` cli + `10` core + `7` ui).
 - **Deliverable Patch:** `repoforge-v0.9.24-round-50.patch` (`SHA-256: cd46a8efa62ae865c0fdf966220f27fa44dc61f581d1a20465bbb4df47b23e67`).
+
+### 2026-12-12 — `4ndr0mpv` (`5d52a0c`, Arch Lua 5.5 + Host `mpv` Smoke CLOSED) + `neon_working_memory` `round-30` (C2 Lockstep)
+- **Host Verification Closed (`4ndr0mpv` @ `5d52a0ca70bedc0f6860736585a34d52fa6fbadd`, Tier-2-plus on `theworkpc`):**
+  1. `1aaebea`: Fixed Lua 5.5 `<const>` generic `for`-loop variable reassignments across all 3 vendored scripts (`vendor/scripts/mpv_sort_script.lua`, `modernz.lua`, `playlistmanager.lua`), rebuilt `dist/` + `dist/MANIFEST.sha256`, and restored `dist/getkeys/mpv`.
+  2. `f647fd8`: Replaced hanging `--idle=once` (no input file) and unbounded `spawnSync()` in `tools/smoke.mjs` with a bounded `15000ms` timeout and non-hanging `av://lavfi:color=c=black:s=16x16:d=0.1` boot probe loading `--config-dir=dist`.
+  3. `5d52a0c`: `npm test` on `theworkpc` passed all gates (`build` 38 payloads, `check` 9/9 including `G2` under Arch Lua 5.5, `smoke` 4/4 including `host-mpv-idle-boot` in `408ms`, `inventory` 38 payloads) and committed refreshed `evidence/smoke-latest.json`.
+- **Canonical Lockstep:** Recorded pushed `origin/main` SHAs `repoforge@43b19025a0b299474a7ec3467310f851914d1317` (`v0.9.25`) and `4ndr0mpv@5d52a0ca70bedc0f6860736585a34d52fa6fbadd` (`v1.0.0`), clearing all `L5_SYNC_LOCKSTEP` drift.
