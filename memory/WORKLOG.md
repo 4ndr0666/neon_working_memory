@@ -295,3 +295,11 @@
   3. `service/optimize_{nvm,electron,go,ruby,python,venv}.sh`: strict TLS `--proto '=https' --tlsv1.2` + semver tag guard + bounded install; NVM loaded unconditionally before `npm` check in `optimize_electron.sh`; `mapfile -t` replacing `readarray` phantom empty elements; deduplicated `clean_pip_ghosts()` to `ascension.sh`; replaced raw `sudo pacman -S` with `install_sys_pkg`; `bpkg` allowlist + `rm -rf --`.
   4. `ascension.sh`, `prunesys`, `main.sh`, `view/{common_view,cli,dialog}.sh`: least-privilege `rm`/`chown`, `[linked]`/`[broken-link]`/`[unlinked]` hive status, XDG-aligned `-xdev -prune` in `prunesys`, read-only `--report` never touches `.scr_dirty`, shared `view/common_view.sh` adding `System Cache Prune (prunesys)` and `Rebuild SCR Zsh Aliases` to both CLI and Dialog views (`4ndr0pac` deferred).
 - **Verification:** Red/Green TDD (`suckless_v16_runtime.sh` `0/11 -> 11/11`), `test/gup_runtime_gate.sh` `21/21 PASS`, `bash -n` `0` errors, live `scr_alias_gen.sh --force` `269` aliases / `0` junk, patch hygiene `0` stubs, `git apply --check CLEAN` vs `585a6012aec7`.
+
+### 2026-12-13 — `scr/4ndr0service` `v1.6.1` (`881ab0f`, Host ShellCheck Zero-Warning Cleanup + Untracked-Safe `4ndr0service-rs` Check) + C2 Lockstep
+- **Host Feedback Adjudication (Tier-2-plus on `theworkpc`, `ee789da`):**
+  1. Fixed `.shellcheckrc` (`exclude=SC1090` -> `source-path=SCRIPTDIR` + `disable=SC1090,SC2317`) eliminating all `SC1107` and relative `SC1091` warnings.
+  2. Eliminated all 5 real `SC2337` pipefail `grep -q` races (`optimize_cargo.sh:103`, `settings_functions.sh:97`, `final_audit.sh:167`, `error_mitigations.sh:194,206`) using `< <(...)` / `<<<`.
+  3. Fixed `SC2155` (`install_env_maintenance.sh:66`), `SC2034` (`verify_environment.sh:167`, `verify_environment_runtime.sh:87-88`), and annotated dynamic test sources/traps (`SC1091`/`SC2329`/`SC2016`/`SC1003`).
+  4. Hardened `suckless_v16_runtime.sh` assertion #11 to verify absence of tracked `4ndr0tools/4ndr0service-rs/Cargo.toml` and `git ls-files 4ndr0tools/4ndr0service-rs` (immune to untracked host leftovers after `git am`).
+- **Verification:** `bash -n` `0` errors, `test/gup_runtime_gate.sh` `21/21 PASS`, hygiene `0` stubs, `git apply --check CLEAN` vs `ca334b1`.
