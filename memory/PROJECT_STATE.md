@@ -71,7 +71,7 @@
 - **Mitigations:** `y` clipboard yank (`wl-copy`/`xclip`/`xsel`/OSC-52), `m` live mouse select/scroll toggle (`[MOUSE:SCROLL]` <-> `[MOUSE:SELECT]`), `H` Interactive Hive Manager (`hive::adopt_hive_tool`, `hive::prune_orphaned_hive_tool`), and modular `4ndr0pac` orchestration (`crates/core/src/pac.rs`, `TaskCategory::PacmanAur`, 11 `pac.*` tasks + CLI `pac` subcommand + `pac.ui` interactive handoff, 39 total canonical tasks).
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-9.sh`, `round-record-phase1-round-9.html`, `update-neon-working-memory-phase1-round-9.patch`.
 
-### Active Milestone — Canonical Bash `4ndr0service v1.6.4` (`scr` `5260c72`, `2026-12-13T10:02:00Z`)
+### Active Milestone — Canonical Bash `4ndr0service v1.6.5` (`scr` `4d8aa3d`, `2026-12-13T10:10:00Z`)
 - **Architecture:** `4ndr0tools/4ndr0service-rs` retired and removed (40 files, -11,445 lines) due to Rust build/toolchain bloat; canonical Bash `4ndr0tools/4ndr0service` (`v1.6.0`) audited and hardened under `4ndr0neering-suckless v11.1.0`.
 - **Verification:** `bash -n` 0 failures across all scripts; `test/gup_runtime_gate.sh` `21/21 PASS` (including 11-assertion `suckless_v16_runtime.sh`); live `scr_alias_gen.sh --force` indexed `269` aliases with `0` junk even with `SCR_ROOT` subdirs on `PATH`; `shellcheck` `[UNVERIFIED — HOST ONLY]`.
 - **Deliverables:** `update-4ndr0service-v1.6.0-suckless.patch` (applied on `theworkpc` @ `ee789da`) + `update-4ndr0service-v1.6.1-shellcheck-clean.patch` (`git apply --check CLEAN` vs `ca334b1`/`ee789da`), `update-neon-working-memory-4ndr0service-v1.6.1.patch`.
