@@ -4,7 +4,7 @@
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_e8986f42311e3361`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
 - **Latest Certified `repoforge` Build:** `v0.9.25` (`round-51`, `origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `57/57` tests, `cargo fmt --check` OK, `cargo clippy -D warnings` OK, `check_patch_hygiene.py` VERIFIED, 0 prod panics/stubs)
-- **Dogfood Target (`4ndr0mpv`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `5d52a0ca70bedc0f6860736585a34d52fa6fbadd`, `npm test` PASS on `theworkpc` [Tier-2-plus]: 38 payloads, 9/9 check gates under Arch Lua 5.5, 4/4 smoke suites including `host-mpv-idle-boot` in `408ms`, `dist/getkeys/mpv` restored)
+- **Dogfood Target (`4ndr0mpv`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `aa5c20be5d8f057cd22ce45a101744d1afe39562`, `npm test` PASS on `theworkpc` [Tier-2-plus]: 70 payloads incl. 24 verbatim shaders, 4 ICC profiles, `modernz-icons.ttf`, `NotoSansCJK-Bold.ttc`, `memo.lua`+`memo.conf`; 9/9 check gates; 5/5 smoke suites incl. live `host-mpv-ipc-roundtrip` (`mpv v0.42.0`, `1113ms`) & `host-mpv-idle-boot` (`880ms`); zero canonical config drift)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 

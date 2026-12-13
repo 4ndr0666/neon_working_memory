@@ -268,3 +268,11 @@
   2. `f647fd8`: Replaced hanging `--idle=once` (no input file) and unbounded `spawnSync()` in `tools/smoke.mjs` with a bounded `15000ms` timeout and non-hanging `av://lavfi:color=c=black:s=16x16:d=0.1` boot probe loading `--config-dir=dist`.
   3. `5d52a0c`: `npm test` on `theworkpc` passed all gates (`build` 38 payloads, `check` 9/9 including `G2` under Arch Lua 5.5, `smoke` 4/4 including `host-mpv-idle-boot` in `408ms`, `inventory` 38 payloads) and committed refreshed `evidence/smoke-latest.json`.
 - **Canonical Lockstep:** Recorded pushed `origin/main` SHAs `repoforge@43b19025a0b299474a7ec3467310f851914d1317` (`v0.9.25`) and `4ndr0mpv@5d52a0ca70bedc0f6860736585a34d52fa6fbadd` (`v1.0.0`), clearing all `L5_SYNC_LOCKSTEP` drift.
+
+### 2026-12-13 — `4ndr0mpv` (`aa5c20b`, All-in-One Verbatim Assets + Live IPC Round-Trip + README Expansion) + `neon_working_memory` `round-31` (C2 Lockstep)
+- **Audited Live Machine Snapshot (`mpv_raw-machine.7z`):** Verified zero active references for unused legacy fonts/OSC archives (`NotoSerifCJK`, `fluent-system-icons`, `uosc_*`, `Material*`, `osc-style/`) and confirmed exact active asset set (`modernz-icons.ttf`, `NotoSansCJK-Bold.ttc`, 4 `icc/*.icc`, 24 `mpv.conf`-referenced GLSL/`.hook` shaders, `memo.lua` + `memo.conf`).
+- **Shipped & Verified (`4ndr0mpv` @ `aa5c20be5d8f057cd22ce45a101744d1afe39562`, Tier-2-plus on `theworkpc`):**
+  1. Preserved **0-line diff** on all existing canonical configs (`mpv.conf`, `input.conf`, `script-opts/*`, `src/scripts/*`, `kernel/*`, existing `vendor/scripts/*`).
+  2. Bundled 32 net-new verbatim assets (`vendor/shaders/*`, `src/conf/{icc,fonts}/*`, `vendor/scripts/memo.lua`, `src/conf/script-opts/memo.conf`) into `dist/` (70/70 payloads in `dist/MANIFEST.sha256`), updated `tools/{build,check,inventory,smoke}.mjs` and `README.md`.
+  3. Replaced legacy 2024 LuaSocket TCP probes with zero-dep `tests/test-ipc-roundtrip.mjs` merged into `npm run smoke`.
+  4. Verified live on `theworkpc`: `9/9` check gates (`G1–G9`), `5/5` smoke suites (`lua-vm` 26ms, `js-vm` 47ms, `gemini-proposer-loopback` 230ms, `ipc-socket-roundtrip` 1113ms responding `mpv v0.42.0`, `host-mpv-idle-boot` 880ms).
