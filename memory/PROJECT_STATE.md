@@ -71,10 +71,10 @@
 - **Mitigations:** `y` clipboard yank (`wl-copy`/`xclip`/`xsel`/OSC-52), `m` live mouse select/scroll toggle (`[MOUSE:SCROLL]` <-> `[MOUSE:SELECT]`), `H` Interactive Hive Manager (`hive::adopt_hive_tool`, `hive::prune_orphaned_hive_tool`), and modular `4ndr0pac` orchestration (`crates/core/src/pac.rs`, `TaskCategory::PacmanAur`, 11 `pac.*` tasks + CLI `pac` subcommand + `pac.ui` interactive handoff, 39 total canonical tasks).
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-9.sh`, `round-record-phase1-round-9.html`, `update-neon-working-memory-phase1-round-9.patch`.
 
-### Active Milestone — Canonical Bash `4ndr0service v1.6.6` (`scr` `b13b2d3`, `2026-12-13T10:21:53Z`)
+### Active Milestone — `scr` Suckless Hardening: `4ndr0service v1.6.6` + `mkcaddy`/`mkplaylist` `v3.3.0` + `md_viewer` (`scr` `348369c`, `2026-12-13T10:40:11Z`)
 - **Architecture:** `4ndr0tools/4ndr0service-rs` retired and removed (40 files, -11,445 lines) due to Rust build/toolchain bloat; canonical Bash `4ndr0tools/4ndr0service` (`v1.6.0`) audited and hardened under `4ndr0neering-suckless v11.1.0`.
 - **Verification:** `bash -n` 0 failures across all scripts; `test/gup_runtime_gate.sh` `21/21 PASS` (including 11-assertion `suckless_v16_runtime.sh`); live `scr_alias_gen.sh --force` indexed `269` aliases with `0` junk even with `SCR_ROOT` subdirs on `PATH`; `shellcheck` `[UNVERIFIED — HOST ONLY]`.
-- **Deliverables:** `update-4ndr0service-v1.6.6-nvm-and-pycache.patch` (`git am CLEAN` vs `9b3b07b`, `21/21` `gup_runtime_gate.sh` PASS, `5/5` `prunesys_runtime.sh` PASS) + `update-neon-working-memory-4ndr0service-v1.6.6.patch`; Tier-2-plus host NVM cleanup verified on `theworkpc` (`7.8G` -> `439M`, `default -> v26.15.0`).
+- **Deliverables:** `4ndr0service v1.6.6` (`f79996d`) live-verified on `theworkpc` (`prunesys` exited 0 cleanly, skipping 25 read-only `__pycache__` dirs); `update-mkcaddy-mkplaylist-mdviewer-v3.3.0.patch` (`348369c`, `git am CLEAN` vs `f79996d`, `8/8` `test_mkcaddy_runtime.sh` PASS, `6/6` `test_mkplaylist_runtime.sh` PASS) + `update-neon-working-memory-mkcaddy-mkplaylist-v3.3.0.patch`.
 
 ## Active Project — Hyprland Desktop Audit (`4ndr0666_hyprland`)
 - **Repository:** `https://github.com/4ndr0666/4ndr0666_hyprland` (`origin/main` @ `59acec8dc95909d7eb4a14657ebca5b8317cfb5f`)
