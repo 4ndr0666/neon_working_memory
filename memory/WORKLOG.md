@@ -276,3 +276,13 @@
   2. Bundled 32 net-new verbatim assets (`vendor/shaders/*`, `src/conf/{icc,fonts}/*`, `vendor/scripts/memo.lua`, `src/conf/script-opts/memo.conf`) into `dist/` (70/70 payloads in `dist/MANIFEST.sha256`), updated `tools/{build,check,inventory,smoke}.mjs` and `README.md`.
   3. Replaced legacy 2024 LuaSocket TCP probes with zero-dep `tests/test-ipc-roundtrip.mjs` merged into `npm run smoke`.
   4. Verified live on `theworkpc`: `9/9` check gates (`G1–G9`), `5/5` smoke suites (`lua-vm` 26ms, `js-vm` 47ms, `gemini-proposer-loopback` 230ms, `ipc-socket-roundtrip` 1113ms responding `mpv v0.42.0`, `host-mpv-idle-boot` 880ms).
+
+### 2026-12-13 — `4ndr0mpv` `v1.0.0` (`b7fdd27`) + `gh-4ndr0repo` `v1.0.0` (`9493ae5`) + `repoforge` Handoff (`round-32` C2 Lockstep)
+- **`4ndr0mpv` Shipped (`origin/main` @ `b7fdd27ae3f37bb94ce2fa9c2f067757f5c1391f`, signed tag `v1.0.0` @ `8e9a8ce`):**
+  - Added GitHub Actions CI, CodeQL (`actions` + `javascript-typescript`, `.github/codeql/codeql-config.yml` ignoring `dist/vendor/kernel`, `queries: security-extended`), Release workflow, Dependabot, and `SECURITY.md` (`e1cddf2`, `c2a9cd4`, `952ba65`).
+  - Fixed CI drift (`8e9a8ce`): isolated `memo-history.log` in `tools/smoke.mjs` to `os.tmpdir()` and filtered it in `tools/inventory.mjs`.
+  - Purified MIT `LICENSE` (`b7fdd27`, resolving `NOASSERTION` -> `MIT License`), split third-party notes to `THIRD_PARTY_LICENSES.md`, added live 3LG badges to `README.md`, added `CONTRIBUTING.md` + issue/PR templates (Community Health 85%), published `4ndr0MPV v1.0.0` (`4ndr0mpv-v1.0.0-dist.tar.gz` + `SHA256SUMS.txt`), all 3/3 HEAD checks GREEN, 0 open CodeQL alerts.
+- **`gh-4ndr0repo` Built & Shipped (`origin/main` @ `9493ae52fdc6fe718cf51ed61603080054f02718`, signed tag `v1.0.0`):**
+  - Created zero-dependency Python 3 `gh` CLI extension (`scaffold`, `harden`, `audit`, `init`) with 3LG-UI-001 `assets/banner.svg`, clean `README.md`, MIT license, and 3/3 GREEN checks (`Build & Verify`, `CodeQL (python)`, `CodeQL (actions)`).
+  - Delivered `gh-4ndr0repo-v1.1.0-compat.patch` adding retroactive backward compatibility for existing repos (auto-discovers live HEAD check-runs, upserts existing `~DEFAULT_BRANCH` rulesets in place, skips duplicate CI/CodeQL/Release workflows, preserves non-MIT `LICENSE` such as `Apache-2.0`, bumps scaffolded Actions to `v7`/`v4`).
+- **Handoff Pointer:** Next active repository is `4ndr0666/repoforge` (`origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `v0.9.25`, `57/57` tests, `Apache-2.0`).

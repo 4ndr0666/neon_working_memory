@@ -4,7 +4,8 @@
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_e8986f42311e3361`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
 - **Latest Certified `repoforge` Build:** `v0.9.25` (`round-51`, `origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `57/57` tests, `cargo fmt --check` OK, `cargo clippy -D warnings` OK, `check_patch_hygiene.py` VERIFIED, 0 prod panics/stubs)
-- **Dogfood Target (`4ndr0mpv`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `aa5c20be5d8f057cd22ce45a101744d1afe39562`, `npm test` PASS on `theworkpc` [Tier-2-plus]: 70 payloads incl. 24 verbatim shaders, 4 ICC profiles, `modernz-icons.ttf`, `NotoSansCJK-Bold.ttc`, `memo.lua`+`memo.conf`; 9/9 check gates; 5/5 smoke suites incl. live `host-mpv-ipc-roundtrip` (`mpv v0.42.0`, `1113ms`) & `host-mpv-idle-boot` (`880ms`); zero canonical config drift)
+- **Dogfood Target (`4ndr0mpv` — SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `b7fdd27ae3f37bb94ce2fa9c2f067757f5c1391f`, signed tag `v1.0.0` @ `8e9a8ce`, MIT license detected, 70/70 payloads, 9/9 check gates, 5/5 smoke suites, 3/3 HEAD checks GREEN [CI + CodeQL actions/js-ts], 0 open CodeQL alerts, Community Health 85%, published `4ndr0mpv-v1.0.0-dist.tar.gz` + `SHA256SUMS.txt`)
+- **GitHub Automation CLI (`gh-4ndr0repo` — SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/gh-4ndr0repo` (`origin/main` @ `9493ae52fdc6fe718cf51ed61603080054f02718`, signed tag `v1.0.0`, MIT license, 3LG-UI-001 `assets/banner.svg`, 3/3 HEAD checks GREEN [Build & Verify + CodeQL py/actions], zero-dep Python 3 `gh` extension for `scaffold`/`harden`/`audit`/`init`; `v1.1.0` retroactive backward-compatibility patch delivered for existing repos)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
 
@@ -40,8 +41,9 @@
   - `steipete/CodexBar` (`native_guarded`, `macos`-only): PASS fail-closed OS gate (`UNSUPPORTED_OS | GRADE: N/A (5/100)`).
 
 ## Pending / Open Work
-1. Operator live re-test of `ogulcancelik/herdr` in `repoforge v0.9.7` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
-2. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
+1. **Next Active Handoff (`repoforge` finish-up):** Resume `https://github.com/4ndr0666/repoforge` (`origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `v0.9.25`, `57/57` tests, `Apache-2.0`) — finalize release/CI/GitHub hygiene (can run `gh 4ndr0repo` `v1.1.0` retroactively without clobbering `Apache-2.0` `LICENSE` or existing workflows) and close remaining release polish.
+2. Operator live re-test of `ogulcancelik/herdr` in `repoforge` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
+3. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
 
 ## 4ndr0tools Rust Suite — Phase 1 (`4ndr0service-rs v1.6.4` + `4ndr0libs-rs`)
 - **Repository:** `4ndr0666/scr` (`4ndr0tools/4ndr0libs/4ndr0libs-rs/` shared `ndr0libs v0.1.0` + `4ndr0tools/4ndr0service-rs/` `v1.6.4` + Bash `4ndr0tools/4ndr0service/plugins/scr_alias_gen.sh` parity fix)
