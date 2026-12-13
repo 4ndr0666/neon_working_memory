@@ -303,3 +303,7 @@
   3. Fixed `SC2155` (`install_env_maintenance.sh:66`), `SC2034` (`verify_environment.sh:167`, `verify_environment_runtime.sh:87-88`), and annotated dynamic test sources/traps (`SC1091`/`SC2329`/`SC2016`/`SC1003`).
   4. Hardened `suckless_v16_runtime.sh` assertion #11 to verify absence of tracked `4ndr0tools/4ndr0service-rs/Cargo.toml` and `git ls-files 4ndr0tools/4ndr0service-rs` (immune to untracked host leftovers after `git am`).
 - **Verification:** `bash -n` `0` errors, `test/gup_runtime_gate.sh` `21/21 PASS`, hygiene `0` stubs, `git apply --check CLEAN` vs `ca334b1`.
+
+### 2026-12-13 — `scr/4ndr0service` `v1.6.2` (`92216ad`, ShellCheck `-x` Circular Source Cycle Fix) + C2 Lockstep
+- **Root Cause (`theworkpc` hang/OOM on `shellcheck -x`):** Adding `source-path=SCRIPTDIR` to `.shellcheckrc` in `v1.6.1` (`41b0a81`) allowed `shellcheck -x` to follow the preexisting circular `# shellcheck source=` cycle (`controller.sh:47 -> manage_files.sh:51 -> controller.sh`), triggering infinite recursion / OOM kill.
+- **Fix (`scr@92216ad` on `41b0a81`):** Removed `source-path=SCRIPTDIR` from `.shellcheckrc`, neutralized all 12 relative `# shellcheck source=` directives in `4ndr0tools/4ndr0service/` to `# shellcheck source=/dev/null`, and added a cycle-prevention regression check to `test/suckless_v16_runtime.sh`. `21/21` `gup_runtime_gate.sh` PASS, `bash -n` 0 errors, `git apply --check CLEAN` vs `41b0a81`.
