@@ -320,3 +320,11 @@
 ### 2026-12-13 — `scr/4ndr0service` `v1.6.5` (`4d8aa3d`, `prunesys` Unreadable/Container Prune + Explicit Diagnostics) + C2 Lockstep
 - **Root Cause (`theworkpc` `prunesys` silent failure):** All 9 CLI prunes succeeded, but `find "${HOME}"` exited `1` on unreadable rootless Podman overlay dirs (`~/.local/share/containers`) while `2>/dev/null` hid the diagnostic.
 - **Fix (`scr@4d8aa3d` on `02ca83c`):** Pruned `-path "${DATA_DIR}/containers"` and `-type d ! -readable` in `prunesys` `pycache sweep`, added explicit `[ERROR]` diagnostics in `safe_rm_dir` and `pycache sweep`, and added an unreadable-dir regression test in `test/prunesys_runtime.sh`. `21/21` PASS, `git apply --check CLEAN`.
+
+## 2026-12-13T10:21:53Z — C2 Lockstep (seq=52): `scr/4ndr0service v1.6.6` (`b13b2d3`)
+- **Host Tier-2-plus attestation (`theworkpc`):** NVM pruned from `7.8G` to `439M` (`default -> v26.15.0`, keeping `v26.15.0` + `v22.23.5`); `v1.6.5` `prunesys` still reported `[ERROR] pycache sweep failed.`
+- **Root cause & fix (`scr` `9b3b07b` -> `b13b2d3`):**
+  - Integrated `prune_nvm_versions()` (`PRUNESYS_NVM_PRUNE=1`, `PRUNESYS_NVM_KEEP_MAJORS=2`): protects active `node`, `default` alias, all custom `${NVM_ROOT}/alias/*`, and latest patch of top N stable majors; prunes superseded minors/patches/alphas and warns when `default` lags behind latest installed.
+  - Hardened `pycache sweep`: added `-ignore_readdir_race`, `-type d \( ! -readable -o ! -executable \)`, virtual/container prunes (`containers`, `flatpak`, `Trash`, `cache/doc`, `.gvfs`), `-print0` writable-parent guard, and explicit stderr classification (non-fatal `Permission denied`/`No such file or directory` -> `[WARN]`, timeout/other errors -> `[ERROR]`).
+  - Red/Green TDD in `test/prunesys_runtime.sh`: `2/5` FAIL pre-fix -> `5/5` PASS post-fix; full `gup_runtime_gate.sh` `21/21 PASS`.
+- **Tooling note:** `neon_working_memory/tools/` ships `manifest.py`, `pinchain.py`, `reconcile.py`, `state_echo.py`; `receipt_runner.py` lives in `4ndr0meda-bootstrap/scripts/`.
