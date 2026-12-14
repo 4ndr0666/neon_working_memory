@@ -4,7 +4,7 @@
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_e8986f42311e3361`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
 - **Latest Certified `repoforge` Build:** `v0.9.25` (`round-51`, `origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `57/57` tests, `cargo fmt --check` OK, `cargo clippy -D warnings` OK, `check_patch_hygiene.py` VERIFIED, 0 prod panics/stubs)
-- **Dogfood Target (`4ndr0mpv` — SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `b7fdd27ae3f37bb94ce2fa9c2f067757f5c1391f`, signed tag `v1.0.0` @ `8e9a8ce`, MIT license detected, 70/70 payloads, 9/9 check gates, 5/5 smoke suites, 3/3 HEAD checks GREEN [CI + CodeQL actions/js-ts], 0 open CodeQL alerts, Community Health 85%, published `4ndr0mpv-v1.0.0-dist.tar.gz` + `SHA256SUMS.txt`)
+- **Dogfood Target (`4ndr0mpv` — DONE / SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `a79bd6c002c6552f4e037de62d430b42a8ad6df5`, tag `v1.0.0` @ `e51c421a8f587bc97db018ff7b36994926c0621c`, MIT license, 70/70 payloads, 9/9 check gates, 5/5 smoke suites, 3/3 HEAD checks GREEN, 0 open CodeQL alerts; closed)
 - **GitHub Automation CLI (`gh-4ndr0repo` — SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/gh-4ndr0repo` (`origin/main` @ `9493ae52fdc6fe718cf51ed61603080054f02718`, signed tag `v1.0.0`, MIT license, 3LG-UI-001 `assets/banner.svg`, 3/3 HEAD checks GREEN [Build & Verify + CodeQL py/actions], zero-dep Python 3 `gh` extension for `scaffold`/`harden`/`audit`/`init`; `v1.1.0` retroactive backward-compatibility patch delivered for existing repos)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
 - **Secondary Project (`dashboards` — Completed):** `https://github.com/4ndr0666/dashboards` (`v12.7-round-1`, local certified tip `22a14bf4517793279474d4e417d0b969b7686935`, `4ndr0prompts_12.7_UNIFIED.html`, `4/4 CERTIFIED`, `14/14 GREEN`)
@@ -41,7 +41,7 @@
   - `steipete/CodexBar` (`native_guarded`, `macos`-only): PASS fail-closed OS gate (`UNSUPPORTED_OS | GRADE: N/A (5/100)`).
 
 ## Pending / Open Work
-1. **Next Active Handoff (`repoforge` finish-up):** Resume `https://github.com/4ndr0666/repoforge` (`origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `v0.9.25`, `57/57` tests, `Apache-2.0`) — finalize release/CI/GitHub hygiene (can run `gh 4ndr0repo` `v1.1.0` retroactively without clobbering `Apache-2.0` `LICENSE` or existing workflows) and close remaining release polish.
+1. **Next Active Handoff (`repoforge` — Dedicated Thread):** Pick up in dedicated witness thread `https://share.gemini.google/QUmNkuOa6YqF` targeting `https://github.com/4ndr0666/repoforge` (`origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `v0.9.25`, `57/57` tests, `Apache-2.0`) — implement `4ndr0mpv` dogfood adapter upgrades (`crates/adapters/src/brief.rs`, `crates/adapters/src/recipes.rs`: introspect `package.json` `verify:all`/`check`/`smoke` scripts, skip `npm install` when deps/devDeps empty), finalize `v1.0.0` hardening/CI/release packaging (compatible with `gh 4ndr0repo` `v1.1.0`), and close remaining polish.
 2. Operator live re-test of `ogulcancelik/herdr` in `repoforge` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
 3. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
 
@@ -70,6 +70,14 @@
 - **Status:** T3 `CERTIFIED` (`14/14` convergence gates, `48/48` workspace tests, `18/18` kit battery `GREEN`, `0` defects / `0` unverified).
 - **Mitigations:** `y` clipboard yank (`wl-copy`/`xclip`/`xsel`/OSC-52), `m` live mouse select/scroll toggle (`[MOUSE:SCROLL]` <-> `[MOUSE:SELECT]`), `H` Interactive Hive Manager (`hive::adopt_hive_tool`, `hive::prune_orphaned_hive_tool`), and modular `4ndr0pac` orchestration (`crates/core/src/pac.rs`, `TaskCategory::PacmanAur`, 11 `pac.*` tasks + CLI `pac` subcommand + `pac.ui` interactive handoff, 39 total canonical tasks).
 - **Deliverables:** `update-4ndr0service-rs-phase1-round-9.sh`, `round-record-phase1-round-9.html`, `update-neon-working-memory-phase1-round-9.patch`.
+
+### Closed Milestone — `scr` (`2127e19`) + `theworkpc` `lf`/`nsxiv`/`svp-cli v3.4.0` Suite (`2026-12-14T09:12:30Z`)
+- **Remote `scr` (`origin/main` @ `2127e1955ad5eeabc1e5715f99821bf85193c702`):** Landed `f79996d` (`4ndr0service v1.6.6`), `929130c` (`mkcaddy`/`mkplaylist` `v3.3.0` + `md_viewer` hardening, `14/14` runtime proofs PASS), and `2127e19` (`added lf installer`).
+- **Delivered & Verified `theworkpc` Single-Run SUKs (Thread `c_994a0c030e7db975`):**
+  - `update-lf-kitty-nsxiv-kit.sh`: Modernized Kitty-native `lf` + `nsxiv-mtime` (Tier-2-plus host-confirmed).
+  - `update-nsxiv-lf-keys-kit.sh`: Declarative `nsxiv` + `lf` `key = action` config, shared `lf` clipboard (`~/.local/share/lf/files`), and `Button1` left-drag `nsxiv` builder (`12/12` `test_nsxiv_keyhandler.sh` PASS).
+  - `update-svp-cli-v3.4.0-kit.sh`: `svp-cli v3.4.0` + zero-XSS `custom_web-ui.index.html` + `advsettings_setup.js` with `EXIT`/`INT`/`QUIT`/`TERM`/`HUP` traps, fixed `c`/`clean`, default descending date/time sort, and `mkcaddy -p svp-gateway` / `mkplaylist` parity (`20/20` `test_svp_cli_v340.sh` PASS).
+  - `update-lf-kitty-fix-kit.sh`: Kitty `kitten icat` anti-stack/anti-hang PID guard + `lfub` wrapper + `SUPER+F2` bare-`PATH` fix in `UserKeybinds.lua` (`8/8` `test_lf_kitty_fix.sh` PASS; **Tier-2-plus host-confirmed working on `theworkpc`**).
 
 ### Active Milestone — `scr` Suckless Hardening: `4ndr0service v1.6.6` + `mkcaddy`/`mkplaylist` `v3.3.0` + `md_viewer` (`scr` `348369c`, `2026-12-13T10:40:11Z`)
 - **Architecture:** `4ndr0tools/4ndr0service-rs` retired and removed (40 files, -11,445 lines) due to Rust build/toolchain bloat; canonical Bash `4ndr0tools/4ndr0service` (`v1.6.0`) audited and hardened under `4ndr0neering-suckless v11.1.0`.
