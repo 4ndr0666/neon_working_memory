@@ -3,7 +3,7 @@
 - **Canonical Protocol Repo:** `https://github.com/4ndr0666/4NDR0MEDA` (`main` @ `b5bc6d6ce567db4106da319bb93bceac11bfe98a`, `A13` `PROTOCOL.md` v1.5)
 - **Working-Memory Substrate:** `https://github.com/4ndr0666/neon_working_memory` (`main`, witness thread `c_e8986f42311e3361`)
 - **Active Project Repo:** `https://github.com/4ndr0666/repoforge` (`Apache-2.0`, host path `/home/git/clone/4ndr0666/repoforge`)
-- **Latest Certified `repoforge` Build:** `v0.9.25` (`round-51`, `origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `57/57` tests, `cargo fmt --check` OK, `cargo clippy -D warnings` OK, `check_patch_hygiene.py` VERIFIED, 0 prod panics/stubs)
+- **Latest Certified `repoforge` Build:** `v1.0.0` (`round-52`, sandbox `5ac46b158593515f6ff532bb2c97db85592d0993` on `origin/main` `43b19025a0b299474a7ec3467310f851914d1317`, `61/61` tests, `cargo fmt --check` OK, `cargo clippy -D warnings` OK, `0` prod panics/stubs, live VM PASS `A (100/100)` on Go `junegunn/fzf` & Whisper `bradautomates/claude-video`, full Apache-2.0 `LICENSE`, `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, CodeQL + Release + Dependabot workflows)
 - **Dogfood Target (`4ndr0mpv` — DONE / SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/4ndr0mpv` (`origin/main` @ `a79bd6c002c6552f4e037de62d430b42a8ad6df5`, tag `v1.0.0` @ `e51c421a8f587bc97db018ff7b36994926c0621c`, MIT license, 70/70 payloads, 9/9 check gates, 5/5 smoke suites, 3/3 HEAD checks GREEN, 0 open CodeQL alerts; closed)
 - **GitHub Automation CLI (`gh-4ndr0repo` — SHIPPED `v1.0.0`):** `https://github.com/4ndr0666/gh-4ndr0repo` (`origin/main` @ `9493ae52fdc6fe718cf51ed61603080054f02718`, signed tag `v1.0.0`, MIT license, 3LG-UI-001 `assets/banner.svg`, 3/3 HEAD checks GREEN [Build & Verify + CodeQL py/actions], zero-dep Python 3 `gh` extension for `scaffold`/`harden`/`audit`/`init`; `v1.1.0` retroactive backward-compatibility patch delivered for existing repos)
 - **Product Positioning (Locked `D11`):** Curated, signed weekly episode manifest drops from *The Next New Thing* ONLY (no arbitrary `+ ADD REPO` unlock — curated weekly mandate drops are the core pitch and value proposition).
@@ -41,7 +41,7 @@
   - `steipete/CodexBar` (`native_guarded`, `macos`-only): PASS fail-closed OS gate (`UNSUPPORTED_OS | GRADE: N/A (5/100)`).
 
 ## Pending / Open Work
-1. **Next Active Handoff (`repoforge` — Dedicated Thread):** Pick up in dedicated witness thread `https://share.gemini.google/QUmNkuOa6YqF` targeting `https://github.com/4ndr0666/repoforge` (`origin/main` @ `43b19025a0b299474a7ec3467310f851914d1317`, `v0.9.25`, `57/57` tests, `Apache-2.0`) — implement `4ndr0mpv` dogfood adapter upgrades (`crates/adapters/src/brief.rs`, `crates/adapters/src/recipes.rs`: introspect `package.json` `verify:all`/`check`/`smoke` scripts, skip `npm install` when deps/devDeps empty), finalize `v1.0.0` hardening/CI/release packaging (compatible with `gh 4ndr0repo` `v1.1.0`), and close remaining polish.
+1. **Apply & Tag `repoforge` `v1.0.0` (`round-52`):** Apply `repoforge-v1.0.0-round-52.patch` (`SHA-256: 55e736249e481f1879ff24970228b4f828b99aec28b4a98f603c8dc41bc25483`) cleanly onto `repoforge@43b1902`, push `main` + signed tag `v1.0.0` to trigger `.github/workflows/release.yml` and `.github/workflows/codeql.yml`.
 2. Operator live re-test of `ogulcancelik/herdr` in `repoforge` (`cargo check` with `deps.files.ghostty.org` + `codeberg.org` declared).
 3. Operator-owned optional gate `wo6_operator_live_poc_approval` (live paid-API scan / pitch to *The Next New Thing* `hi@thenextnewthing.ai`).
 
