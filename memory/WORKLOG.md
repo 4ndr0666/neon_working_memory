@@ -370,3 +370,12 @@
   4. `LICENSE`: restored exact SPDX `Copyright [yyyy] [name of copyright owner]` Appendix line for GitHub Licensee `Apache-2.0` detection.
   5. `Cargo.toml` / `Cargo.lock`: bumped workspace version `1.0.1` -> `1.0.2`.
 - **Fresh Verification:** `cargo fmt --all -- --check` OK · `cargo clippy --workspace --all-targets -- -D warnings` OK · `cargo test --workspace --locked` **`62/62` PASS** (`40+1+3+11+7`).
+
+## 2026-12-14T19:23:55Z — `repoforge` `v1.0.3` (`round-55`) Windows CRLF/Ed25519 & Verbatim Apache-2.0 Mitigation (C2 `seq_no=58`)
+- **Live `v1.0.2` (`75b0b6e`) CI/Release Validation:** `Lane A (windows-latest)` Step 5 `Clippy (-D warnings)` **PASSED** (confirming `round-54` fix); Linux/macOS CI, Linux/macOS Release, and CodeQL Rust/Actions all **PASS**. Remaining failures isolated to Windows `cargo test` (Step 6 CI / Step 4 Release) and GitHub Licensee `NOASSERTION`.
+- **Root Causes Found & Mitigated (`repoforge-v1.0.3-round-55.patch`, sha256 `028866c7baa9`, commit `f4738d3fe4db039a157de17e55ceb86ac1877e4b`):**
+  1. `.gitattributes` (new): repo lacked `.gitattributes`, so Windows `actions/checkout` (`core.autocrlf=true`) converted `registry/manifests/*.toml` to CRLF, breaking all 23 Ed25519 `.toml.sig` verifications in `dogfood_corpus.rs` and Windows runtime. Pinned `eol=lf` for manifests, sigs, signing key, LICENSE, and source files.
+  2. `crates/adapters/src/lib.rs:1499`: `git_object_cache_seeds_and_provisions_offline_from_local_repo` compared raw `read_to_string` against `"# Cached\n"` without normalizing Windows git CRLF checkout; normalized `\r\n` -> `\n`.
+  3. `LICENSE`: diff against `https://www.apache.org/licenses/LICENSE-2.0.txt` revealed 151 paraphrased diff lines causing GitHub `NOASSERTION`; replaced verbatim with official Apache-2.0 text (verified 0-line diff).
+  4. `Cargo.toml` / `Cargo.lock`: bumped workspace version `1.0.2` -> `1.0.3`.
+- **Fresh Verification:** `cargo fmt --all -- --check` OK · `cargo clippy --workspace --all-targets -- -D warnings` OK · `cargo test --workspace --locked` **`62/62` PASS** (`40+1+3+11+7`).
