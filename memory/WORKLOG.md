@@ -384,3 +384,13 @@
 - Confirmed operator adjudication (`repoforge` & `4ndr0666_hyprland` current; `4ndr0service-rs` deleted).
 - Crawled 12 live public repos (`4ndr0666`, `4NDR0MEDA`, `sipe`, `repoforge`, `gpt`, `4ndr0net`, `ars0n-framework-v2-pi`, `4ndr0cookie`, `4ndr0mpv`, `tinymind-4ndr0666`, `gh-4ndr0repo`, `gh-4ndr0tools`).
 - Built & verified `4ndr0666-profile-cohesion.patch`, `point-c-gh-repo-edit.sh`, `point-c-readme-headers.tar.gz`, and `fellowship-and-compute-applications.md` (zero `neon_working_memory`/`4ndr0service-rs` leakage).
+
+## 2026-12-15T20:05:00Z — Thread `c_a83f4de7ef8b752a` Step-2 Portfolio Hygiene & C3 Session Close
+- **Step-1 + Step-2 Pushed & Verified Live (`origin/main`):**
+  - `4ndr0666/4ndr0666` (`d51a278`): ORCID (`0009-0008-0976-3895`), 3-tier Architectural Index, and unquoted MathJax delimiters (`$R_{\text{proxy}}$` vs. `$O_{\text{mesa}}$`) in `README.md` and `templates/README.md.tpl`.
+  - `4ndr0666/4ndr0net` (`149d254`): Apache-2.0 `LICENSE`, regenerated root `MANIFEST.sha256` (`213/213 OK`), preserved `engine/MANIFEST.sha256` (`3/3 OK`) and `telemetry/node2_live_MANIFEST.sha256` (`3/3 OK`).
+  - `4ndr0666/sipe` (`39bb9e1`): Apache-2.0 `LICENSE`, `MANIFEST.sha256` (`10/10 OK`), Paper 3 ORCID/receipts header, About + 17 topics live.
+  - `4ndr0666/gpt` (`0e45b3a`): Apache-2.0 `LICENSE`, white-paper/threat-model header, About + 20 topics live.
+  - `4ndr0666/repoforge` (`02411de`) & `4ndr0666/gh-4ndr0tools` (`ed637ba`): About + topics live.
+- **Standing Operator Rules Captured:** Download landing path `/s4/s4Downloads`, full paths / zero placeholders, and explicit model-tier upgrade advisory before complex tasks.
+- **Next External Gates:** SPAR Spring 2027 opens Dec 16, 2026 (human-written answers only); MATS Summer 2027 opens Dec 17, 2026.
