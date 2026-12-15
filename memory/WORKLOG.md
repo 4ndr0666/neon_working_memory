@@ -394,3 +394,9 @@
   - `4ndr0666/repoforge` (`02411de`) & `4ndr0666/gh-4ndr0tools` (`ed637ba`): About + topics live.
 - **Standing Operator Rules Captured:** Download landing path `/s4/s4Downloads`, full paths / zero placeholders, and explicit model-tier upgrade advisory before complex tasks.
 - **Next External Gates:** SPAR Spring 2027 opens Dec 16, 2026 (human-written answers only); MATS Summer 2027 opens Dec 17, 2026.
+
+## 2026-12-15T22:28:00Z — Thread `c_a83f4de7ef8b752a` (Reopened C1 -> C2 Lockstep): Step 4a + Step 4b Live & Canonical S.U.K. Tree
+- **Step 4a (`4ndr0666/4ndr0666` @ `0b8587506cddd2700bc0630883fd1360deadd021`) LIVE:** Added About Me, badges, 2-column layout, `.github/workflows/metrics.yml`, and Apache-2.0 `LICENSE` (`templates/README.md.tpl` + `README.md`).
+- **Step 4b (`4ndr0666/4ndr0site` @ `441bd025f821f34a6ccc95b2d5bf16f9fc97a771`) LIVE:** Researcher landing at `/`, `4ndr0suite-ff` mounted at `/suite/` (`static/suite/index.html`), `startx -> /personal/`, `/cheatsheets/`, Apache-2.0 `LICENSE`, zero deletions, WCAG AAA verified.
+- **Canonical Host Clone Tree Locked (`clone_file-tree_structure.txt`):** Indexed 90,889-line verbatim `/home/git/clone` tree and canonical S.U.K. env vars (`REPODIR`, `NEON`, `NEONR`, `RPF`, `RPFR`, `SCR`, `SCRR`), explicitly capturing nested `${REPODIR}/4ndr0tools/{4ndr0site,4NDR0MEDA,4ndr0666_hyprland,4ndr0cookie,4ndr0suite,gh-4ndr0repo,gh-4ndr0tools}`.
+- **S.U.K. Shell-Safety Rule Locked:** Never emit bare top-level `set -euo pipefail` or unguarded `git commit` in interactive paste blocks; isolate in subshells and guard commits idempotently (`git diff --cached --quiet || git commit ...`).
