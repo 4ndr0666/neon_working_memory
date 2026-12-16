@@ -427,3 +427,7 @@
 - **5-Repo Hygiene Live:** `4ndr0666@1e9da0ea`, `4ndr0site@8492970b`, `4NDR0MEDA@14ac9b07` (`MANIFEST.sha256` 39/39 OK), `gh-4ndr0tools@5879f766`, `4ndr0666_hyprland@8a65aa24`.
 - **`gh-4ndr0repo` Patched:** CodeQL `#1` fixed (`gh-4ndr0repo:608`), `discover_live_checks()` fixed (`gh-4ndr0repo:101-113`), `tests/test_gh_4ndr0repo.py` (`3/3` PASS) bundled in `audit-closure-final-suk.tar.gz` alongside this `seq_no=67` lockstep.
 - **Ready for Downgrade & Next Tracks:** Deep audit complete; Andrew Warner email (`hi@thenextnewthing.ai`), SPAR Spring 2027 (Dec 16), MATS Summer 2027 (Dec 17), and Zenodo DOI -> arXiv endorsement unblocked.
+
+## 2026-12-16T05:23:00Z — Thread `c_a83f4de7ef8b752a` (C2 Lockstep): `repoforge/README.md` *The Next New Thing* Positioning
+- Rewrote `repoforge/README.md` leading with operator's direct manifesto (*feudality of knowledge* -> open-source harness for *The Next New Thing*), 30-second `v1.0.4` pre-built binary quickstart (`repoforge-macos-aarch64.tar.gz`, `repoforge-linux-x86_64.tar.gz`, `repoforge-windows-x86_64.zip`), Safety Layer overview, and file-anchored 5-dimension numeric scorecard rubric (`crates/core/src/scorecard.rs`).
+- Packaged alongside this `seq_no=68` C2 lockstep in `repoforge-readme-tnt-suk.tar.gz`.
